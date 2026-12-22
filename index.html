@@ -292,18 +292,104 @@
     .ls-words small { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
     .ls-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.75; }
     .ls-q { color: #cbd5e1; }
+    .ls-day { cursor: pointer; border-radius: 8px; margin-left: -6px; padding: 2px 6px; }
+    .ls-day:hover, .ls-day:focus-visible { background: rgba(129,140,248,.10); outline: none; }
+    .ls-day:active { background: rgba(129,140,248,.18); }
+    .ls-go { color: var(--accentL); font-size: 12px; white-space: nowrap; }
     .ls-plus { font-size: 10px; color: var(--accentL); margin-left: 2px; }
-    .br-stage { position: relative; width: 220px; height: 220px; margin: 18px auto 10px; display: flex; align-items: center; justify-content: center; }
-    .br-frame { position: absolute; inset: 0; border: 1.5px dashed rgba(148,163,184,0.35); border-radius: 18px; }
-    .br-box { width: 100%; height: 100%; border-radius: 18px; background: rgba(99,102,241,0.22); border: 2px solid var(--accent); transform: scale(0.45); transition: transform 4s linear; }
-    .br-box.in, .br-box.full { transform: scale(1); }
-    .br-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-    .br-phase { font-size: 20px; font-weight: 600; }
-    .br-count { font-family: 'DM Mono', monospace; font-size: 34px; margin-top: 4px; }
-    .br-round { text-align: center; font-size: 13px; color: var(--muted); min-height: 20px; }
     .br-note { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-top: 14px; }
     .br-note a { color: var(--accentL); }
-    @media (prefers-reduced-motion: reduce) { .br-box { transition: none; transform: scale(0.8) !important; } }
+    @media (prefers-reduced-motion: reduce) { .anim, .gx-prog i { animation: none; transition: none; } }
+    /* ── เขียนแบบมีตัวนำ + พักหายใจ (v9.43) ── */
+    .gx-h { font-size: 22px; font-weight: 600; line-height: 1.45; margin: 4px 0 10px; outline: none; text-wrap: balance; }
+    .gx-p { font-size: 15px; color: #cbd5e1; line-height: 1.75; margin-bottom: 12px; }
+    .gx-lg { font-size: 17px; }
+    .gx-center { text-align: center; padding: 18px 0 10px; }
+    .gx-intro { padding: 26px 0 22px; }
+    .gx-intro .gx-ic { width: 44px; height: 44px; margin-bottom: 16px; }
+    .gx-ic { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: var(--accentL); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .gx-sec { font-size: 16px; font-weight: 600; margin: 24px 2px 12px; }
+    .gx-grid, .gx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .gx-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: 'Sarabun', sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+    .card .gx-card { background: var(--bg); }
+    .card .gx-grid { margin-bottom: 0; }
+    .gx-card .gx-ic { margin-bottom: 6px; }
+    .gx-card b { font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .gx-card small { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .gx-card:active, .gx-list button:active, .br-row:active { border-color: var(--accent); background: rgba(99,102,241,0.14); }
+    .gx-plus { font-style: normal; font-size: 11px; color: var(--accentL); font-family: 'DM Mono', monospace; }
+    .gx-card .gx-plus { position: absolute; top: 14px; right: 14px; }
+    .gx-sos { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 14px 18px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--accent); background: rgba(99,102,241,0.2); color: var(--text); text-align: left; font-family: 'Sarabun', sans-serif; cursor: pointer; }
+    .gx-sos .gx-ic { width: 32px; height: 32px; }
+    .gx-sos b { display: block; font-size: 17px; font-weight: 600; }
+    .gx-sos small { display: block; font-size: 13px; color: var(--accentL); margin-top: 2px; }
+    .gx-sos.slim { min-height: 50px; padding: 9px 14px; }
+    .gx-sos.slim .gx-ic { width: 24px; height: 24px; }
+    .gx-sos.slim b { font-size: 15px; }
+    .gx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gx-chips .chip { margin: 0; min-height: 40px; padding: 8px 15px; font-size: 14px; }
+    .gx-fg { font-size: 13px; color: var(--muted); margin: 14px 0 8px; }
+    .gx-line { font-size: 18px; line-height: 1.6; margin-bottom: 14px; text-wrap: balance; }
+    .gx-theme { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .gx-theme span { display: flex; align-items: center; gap: 10px; }
+    .gx-theme i { font-style: normal; font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .gx-draft { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+    .gx-draft span { flex: 1; min-width: 0; font-size: 14px; }
+    .gx-draft small { display: block; font-size: 12px; color: var(--muted); }
+    .gx-draft .btn-small { flex-shrink: 0; }
+    .gx-prog { height: 3px; border-radius: 2px; background: var(--border); margin-bottom: 22px; overflow: hidden; }
+    .gx-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s; }
+    .gx-back { background: none; border: none; color: var(--accentL); font-family: 'Sarabun', sans-serif; font-size: 14px; min-height: 44px; padding: 0 10px 0 0; cursor: pointer; }
+    .gx-link { background: none; border: none; color: var(--accentL); font: inherit; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+    .gx-ta { font-size: 16px; margin-bottom: 14px; }
+    #guided-body .btn-secondary, #breath-body .btn-secondary { margin-top: 10px; }
+    .gx-prev { border-left: 1px solid #475569; padding: 2px 0 2px 14px; margin: 0 0 16px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .gx-list { display: flex; flex-direction: column; gap: 8px; }
+    .gx-list button { min-height: 52px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: 'Sarabun', sans-serif; font-size: 16px; line-height: 1.5; text-align: left; cursor: pointer; }
+    .gx-list .gx-unsafe { border-color: rgba(253,230,138,0.5); color: #fde68a; }
+    .gx-call { display: block; padding: 14px 18px; margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--accent); background: rgba(99,102,241,0.2); color: var(--text); text-decoration: none; }
+    .gx-call b { display: block; font-size: 18px; font-weight: 600; }
+    .gx-call small { font-size: 13px; color: var(--accentL); }
+    .gx-li { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .gx-li span { width: 16px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 14px; }
+    .gx-li .search-box { margin: 0; font-size: 16px; flex: 1; min-width: 0; }
+    .gx-li + .btn-primary { margin-top: 8px; }
+    .gx-big { font-size: 64px; font-weight: 300; line-height: 1.1; font-family: 'DM Mono', monospace; color: var(--accentL); }
+    .gx-gt { font-size: 20px; font-weight: 600; margin: 4px 0 4px; }
+    .gx-dots { display: flex; justify-content: center; gap: 10px; margin: 14px 0 22px; }
+    .gx-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #475569; }
+    .gx-dots i.on { background: var(--accent); border-color: var(--accent); }
+    .gx-preview { white-space: pre-wrap; font-size: 14px; line-height: 1.75; color: #cbd5e1; max-height: 46vh; overflow-y: auto; }
+    .gx-sc { display: flex; align-items: center; gap: 12px; font-size: 14px; padding: 5px 0; }
+    .gx-sc span { width: 74px; flex-shrink: 0; }
+    .gx-sc div { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--border); }
+    .gx-sc i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+    .gx-sc u { position: absolute; top: -4px; width: 2px; height: 16px; margin-left: -1px; background: var(--accentL); }
+    .gx-sc b { width: 14px; text-align: right; font-family: 'DM Mono', monospace; font-weight: 500; }
+    .br-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 12px 16px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: 'Sarabun', sans-serif; text-align: left; cursor: pointer; }
+    .br-row-t b { font-size: 16px; font-weight: 600; }
+    .br-row-t .gx-plus { margin-left: 8px; }
+    .br-row-t small { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .br-row-n { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accentL); white-space: nowrap; }
+    .br-step { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 15px; }
+    .br-ctl { display: flex; align-items: center; gap: 6px; }
+    .br-ctl b { min-width: 52px; text-align: center; font-weight: 500; }
+    .br-ctl button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--accentL); font-size: 20px; cursor: pointer; }
+    .br-ctl button:disabled { opacity: 0.35; cursor: default; }
+    .bx { text-align: center; }
+    .bx-bar { height: 3px; border-radius: 2px; background: var(--border); overflow: hidden; }
+    .bx-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+    .bx-time { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 20px; }
+    .bx-stage { position: relative; width: min(280px, 74vw); aspect-ratio: 1; margin: 18px auto 14px; }
+    .bx-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bx-track, .bx-ring { fill: none; stroke-width: 2; }
+    .bx-track { stroke: var(--border); }
+    .bx-ring { stroke: var(--accentL); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    .bx-disc { position: absolute; inset: 7%; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.62), rgba(99,102,241,0.3)); }
+    .bx-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .bx-phase { font-size: 20px; font-weight: 600; text-shadow: 0 0 10px var(--bg); }
+    .bx-count { font-family: 'DM Mono', monospace; font-size: 34px; line-height: 1.3; }
+    .bx-sub { font-size: 15px; color: #cbd5e1; min-height: 26px; }
     .story-pick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }
     .story-pick input { width: 18px; height: 18px; flex-shrink: 0; }
     #story-canvas { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; height: auto; display: block; margin: 0 auto 14px; border-radius: 12px; border: 1px solid var(--border); }
@@ -529,19 +615,18 @@
 
 <div id="breath-sheet" class="rsheet hidden" role="dialog" aria-modal="true" aria-label="พักหายใจ" style="z-index:125">
   <div class="rsheet-in">
-    <div class="rsheet-top"><span class="rsheet-kicker">พักหายใจ · box breathing</span>
+    <div class="rsheet-top"><span class="rsheet-kicker">พักหายใจ</span>
       <button class="guide-close" style="position:static;flex-shrink:0" onclick="closeBreathSheet()" aria-label="ปิด">✕</button></div>
-    <p style="font-size:14px;color:#cbd5e1;line-height:1.7">หายใจเข้า 4 กลั้น 4 ออก 4 กลั้น 4 ตามกรอบที่ขยายและหด นับในใจไปพร้อมกัน</p>
-    <div class="ls-range" style="margin-top:12px" id="br-rounds">
-      <button type="button" class="chip" data-n="4" onclick="setBreathRounds(4)">4 รอบ (~1 นาที)</button>
-      <button type="button" class="chip" data-n="8" onclick="setBreathRounds(8)">8 รอบ (~2 นาที)</button>
-    </div>
-    <div class="br-stage"><div class="br-frame"></div><div class="br-box" id="br-box"></div>
-      <div class="br-text"><div class="br-phase" id="br-phase" aria-live="polite">พร้อมเมื่อไหร่ก็กดเริ่ม</div><div class="br-count" id="br-count"></div></div></div>
-    <div class="br-round" id="br-round"></div>
-    <button type="button" class="btn-primary" id="br-btn" style="margin-top:12px" onclick="toggleBreath()">เริ่ม</button>
-    <p class="br-note">ช่วยให้ใจช้าลงสักครู่ ไม่ใช่การรักษา ถ้าเวียนหัวหรือหายใจไม่สะดวก ให้หยุดแล้วหายใจตามปกติ<br>
-      ถ้ากำลังลำบากมาก โทร <a href="tel:1323">1323</a> สายด่วนสุขภาพจิต ฟรี 24 ชั่วโมง</p>
+    <div id="breath-body"></div>
+  </div>
+</div>
+<div id="guided-sheet" class="rsheet hidden" role="dialog" aria-modal="true" aria-labelledby="guided-title" style="z-index:118">
+  <div class="rsheet-in">
+    <div class="rsheet-top"><button type="button" class="gx-back" id="guided-back" onclick="gdGo(-1)">‹ กลับ</button>
+      <span class="rsheet-kicker" id="guided-title"></span>
+      <button class="guide-close" style="position:static;flex-shrink:0" onclick="closeGuided()" aria-label="ปิด">✕</button></div>
+    <div class="gx-prog"><i id="guided-bar"></i></div>
+    <div id="guided-body"></div>
   </div>
 </div>
 <div id="story-sheet" class="rsheet hidden" role="dialog" aria-modal="true" aria-label="การ์ดเป้าหมายสำหรับสตอรี่" style="z-index:120">
@@ -571,10 +656,10 @@
       <div style="font-size:13px;color:#cbd5e1;margin-top:2px">เหลือ [จำนวนที่เหลือ] ที่ หลังจากนั้นราคา ฿129</div>
     </div>
     <div class="card"><span class="lbl">Plus ได้อะไรเพิ่ม</span>
-      <ul class="plus-list" style="font-size:14px;color:var(--text)"><li>แบ่งเป้าปีเป็นเป้าไตรมาส เดือน และสัปดาห์</li><li>ชาเลนจ์สิ่งใหม่ ทุกเดือนและทุกสัปดาห์</li><li>ทบทวนว่า "อะไรขวางอยู่" เมื่อเป้ายังไม่สำเร็จ</li><li>สมุดรายปี รวมทั้งปีเป็นเล่ม พิมพ์หรือเก็บเป็น PDF</li><li>สรุปในเครื่องย้อนหลัง 90 วันและทั้งปี</li><li>พักหายใจ (box breathing)</li></ul>
+      <ul class="plus-list" style="font-size:14px;color:var(--text)"><li>แบ่งเป้าปีเป็นเป้าไตรมาส เดือน และสัปดาห์</li><li>ชาเลนจ์สิ่งใหม่ ทุกเดือนและทุกสัปดาห์</li><li>ทบทวนว่า "อะไรขวางอยู่" เมื่อเป้ายังไม่สำเร็จ</li><li>สมุดรายปี รวมทั้งปีเป็นเล่ม พิมพ์หรือเก็บเป็น PDF</li><li>สรุปในเครื่องย้อนหลัง 90 วันและทั้งปี</li><li>เขียนแบบมีตัวนำเพิ่มอีก 12 แบบ เช่น ทำไม 5 ชั้น จับความกังวล มองความคิดอีกมุม สำรวจใจ 7 ด้าน</li><li>จังหวะหายใจเพิ่มอีก 5 แบบ รวมแบบตั้งวินาทีเอง</li></ul>
       <p style="font-size:12px;color:var(--muted);margin-top:8px">ฟีเจอร์ใหม่ที่เพิ่มเข้า Plus ภายหลังได้ด้วย ไม่ต้องจ่ายเพิ่ม</p></div>
     <div class="card"><span class="lbl">ยังฟรีเหมือนเดิม</span>
-      <p class="plus-sec">ไดอารี่ · เช้า/ก่อนนอน · เวลานอน · ติดตามการกินยา · กราฟ · ย้อนหลัง · สรุปในเครื่อง 30 วัน · สรุปช่วงที่ผ่านมาสำหรับผู้เชี่ยวชาญ · export ข้อมูล · เป้าหมายรายปี · การ์ดสตอรี่ · ปุ่มโทรสายด่วน</p>
+      <p class="plus-sec">ไดอารี่ · เช้า/ก่อนนอน · เวลานอน · ติดตามการกินยา · กราฟ · ย้อนหลัง · สรุปในเครื่อง 30 วัน · สรุปช่วงที่ผ่านมาสำหรับผู้เชี่ยวชาญ · export ข้อมูล · เป้าหมายรายปี · การ์ดสตอรี่ · ปุ่มโทรสายด่วน · โหมด SOS และหายใจแบบ SOS · เทความคิด · เช็กอารมณ์ · ขอบคุณสามอย่าง · ปิดวัน · ที่ที่ปลอดภัย · ธีมสัปดาห์</p>
       <p style="font-size:12px;color:var(--muted);margin-top:6px">ของที่เคยฟรี จะไม่ถูกย้ายมาอยู่ใน Plus</p></div>
     <div class="card">
       <div class="plus-sec"><b>ไดอารี่ยังอยู่ในเครื่องคุณ</b>ตอนซื้อและตอนกรอกรหัส ไม่มีข้อมูลไดอารี่ถูกส่งออกไปไหน</div>
@@ -793,6 +878,7 @@
           <button class="btn-small" onclick="dismissLockNotice(false)">รับทราบ</button>
         </div>
       </div>
+      <button type="button" class="gx-sos slim" onclick="openGuided('sos')"><svg class="gx-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.7 5.7l3.7 3.7M14.6 14.6l3.7 3.7M18.3 5.7l-3.7 3.7M9.4 14.6l-3.7 3.7"/></svg><b>ตอนนี้ไม่ไหว แตะตรงนี้</b></button>
       <div class="mode-switch">
         <button class="mode-btn" id="ci-m" onclick="setCheckinSession('m')">🌅 ตอนเช้า</button>
         <button class="mode-btn" id="ci-n" onclick="setCheckinSession('n')">🌙 ก่อนนอน</button>
@@ -1207,11 +1293,18 @@
     </div>
 
     <div id="tab-extra" class="anim hidden">
-      <p style="font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:18px">พื้นที่แยกสำหรับเขียนยาวๆ ที่ไม่ผูกกับวันไหนโดยเฉพาะ — เขียนในแอปโน้ตที่ถนัดอยู่แล้ว (เช่น Apple Notes) แล้ว copy มาวางตรงนี้ก็ได้ ไม่กระทบ streak หรือกราฟใดๆ ในแอปเลย และไปด้วยกันทุกครั้งที่กด export</p>
-      <input type="text" id="extra-note-search" class="search-box" oninput="renderExtraNotes()" placeholder="ค้นหาในบันทึกเสริม…" />
-      <div id="extra-notes-filter-chips"></div>
-      <button class="btn-small accent mt-14" id="extra-note-add-btn" onclick="addExtraNoteClicked()">+ เพิ่มบันทึกเสริม</button>
-      <div id="extra-notes-list" class="mt-14"></div>
+      <div class="mode-switch" id="extra-switch">
+        <button class="mode-btn active" id="extra-m-new" onclick="setExtraView('new')">เริ่มเขียน</button>
+        <button class="mode-btn" id="extra-m-list" onclick="setExtraView('list')">ที่เขียนไว้</button>
+      </div>
+      <div id="extra-hub"></div>
+      <div id="extra-list-pane" class="hidden">
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px">ทุกอย่างที่เขียนจากแท็บนี้ ไม่ผูกกับวันไหน ไม่กระทบ streak หรือกราฟ และไปด้วยกันทุกครั้งที่กด export</p>
+        <input type="text" id="extra-note-search" class="search-box" oninput="renderExtraNotes()" placeholder="ค้นหาในบันทึกเสริม…" />
+        <div id="extra-notes-filter-chips"></div>
+        <button class="btn-small accent mt-14" id="extra-note-add-btn" onclick="addExtraNoteClicked()">+ เพิ่มบันทึกเสริม</button>
+        <div id="extra-notes-list" class="mt-14"></div>
+      </div>
     </div>
 
     <div id="tab-tips" class="anim hidden">
@@ -1219,6 +1312,7 @@
         <span class="lbl">Tips</span>
         <ul class="tip-list">
           <li><strong>วันที่ไม่มีแรง มีทางออกที่เบากว่า</strong><br>ใช้ "โหมดรีบ" เขียนสั้นๆ หรือเบากว่านั้นคือแท็บ 🌅 ก่อนนอน ที่แตะเลือกอย่างเดียว ไม่ต้องพิมพ์เลย — การไม่ขาดวันสำคัญกว่าความยาว</li>
+          <li><strong>ไม่รู้จะเริ่มเขียนยังไง</strong><br>เปิดแท็บ 📝 เสริม แตะว่าตอนนี้รู้สึกแบบไหน แอปจะเลือกคำถามมาให้ · ถ้าไม่ไหวจริงๆ กด "ตอนนี้ไม่ไหว" แล้วแตะตามไปทีละหน้า แทบไม่ต้องพิมพ์</li>
           <li><strong>พูดแทนพิมพ์</strong><br>กดในช่องเขียนแล้วใช้ไมค์บนคีย์บอร์ด เร็วกว่าพิมพ์ 3–4 เท่า และมักได้ความรู้สึกจริงกว่า</li>
           <li><strong>เขียนเวลาเดิมทุกวัน</strong><br>ผูกไว้กับสิ่งที่ทำอยู่แล้ว เช่น หลังแปรงฟัน หรือก่อนวางมือถือนอน จะกลายเป็นนิสัยเร็วขึ้น</li>
           <li><strong>ลืมเขียนเมื่อวาน? ย้อนได้</strong><br>ในหน้าเขียน กดปุ่ม ‹ หรือเลือกวันที่ด้านบน เขียนย้อนหลังได้ทุกวัน — พลาดวันไม่ได้แปลว่าต้องเลิก</li>
@@ -1277,8 +1371,8 @@ const DRAFT_MAX_AGE_DAYS = 30;
 const K_PREFS   = 'reflect_prefs';
 const EXPORT_VERSION = 5;   // v5 (v9.39): เพิ่มช่อง goals — แอปเก่าเปิดไฟล์นี้จะเตือนว่าข้อมูลบางส่วนอาจหาย ซึ่งตรงความจริง
 
-const APP_VERSION = '9.41';
-const BUILD_DATE = '21 ธ.ค. 69';
+const APP_VERSION = '9.43';
+const BUILD_DATE = '22 ธ.ค. 69';
 
 // ┌──────────────────────────────────────────────────────────┐
 // │  ใส่ลิงก์ Google Form ของคุณตรงนี้ (แก้ที่เดียวจบ)         │
@@ -1764,7 +1858,7 @@ function saveEntries() {
 // (K_EXTRA / K_EXTRA_DRAFT ประกาศทีหลังในไฟล์ แต่ฟังก์ชันนี้ถูกเรียกหลังโหลดเสร็จ จึงอ้างถึงได้)
 function dataChars() {
   try {
-    return [K_ENTRIES, K_DRAFTS, K_DRAFT, K_PREFS, K_EXTRA, K_EXTRA_DRAFT, K_CHECKINS, K_REPORT_DRAFT, K_GOALS]
+    return [K_ENTRIES, K_DRAFTS, K_DRAFT, K_PREFS, K_EXTRA, K_EXTRA_DRAFT, K_CHECKINS, K_REPORT_DRAFT, K_GOALS, K_GDRAFT]
       .reduce(function (sum, k) { return sum + ((localStorage.getItem(k) || '').length); }, 0);
   } catch (err) { return 0; }
 }
@@ -2224,6 +2318,7 @@ function openHistoryAtDate(dateKey) {
   if (!dateKey) return;
   const sb = document.getElementById('search-input');
   if (sb) sb.value = '';   // ล้างคำค้นก่อน ไม่งั้นวันเป้าหมายอาจถูกกรองออกจากลิสต์
+  activeThemeTag = null;   // ออกจากมุมมองหมวดด้วย ไม่งั้นหาการ์ดของวันนั้นไม่เจอ
   switchTab('history');
   // switchTab เรียก renderHistory ให้แล้ว รอ DOM อัปเดตก่อนค่อยหาการ์ด
   setTimeout(function () {
@@ -2262,7 +2357,7 @@ function switchTab(tab) {
   window.scrollTo(0, 0);
   if (tab === 'checkin') renderCheckin();
   if (tab === 'chart') renderChart();
-  if (tab === 'extra') renderExtraNotes();
+  if (tab === 'extra') renderExtraTab();
   if (tab === 'goals') renderGoals();
   if (tab === 'history') renderHistory();
   if (tab === 'settings') renderSettings();
@@ -3068,7 +3163,14 @@ function renderHistory() {
   const qEl = document.getElementById('search-input');
   const q = (qEl ? qEl.value : '').trim();
   const ql = q.toLowerCase();
-  const list = q ? entries.filter(function (e) { return entryText(e).indexOf(ql) !== -1; }) : entries;
+  // ข้อความเช็กอินเช้า/ก่อนนอนของแต่ละวัน (เฉพาะช่องที่เขียนเอง ไม่รวมข้อมูลยา)
+  const ciByDate = {};
+  loadCheckins().forEach(function (c) { (ciByDate[c.date] = ciByDate[c.date] || {})[c.session] = c; });
+  const ciText = function (d) {
+    const c = ciByDate[d] || {}, m = c.m || {}, n = c.n || {};
+    return (m.musts || []).concat([m.plan, n.feeling, n.summary]).filter(Boolean).join('\n').toLowerCase();
+  };
+  const list = q ? entries.filter(function (e) { return entryText(e).indexOf(ql) !== -1 || ciText(e.date).indexOf(ql) !== -1; }) : entries;
 
   document.getElementById('history-count').textContent = q
     ? 'พบ ' + list.length + ' จาก ' + entries.length + ' entries'
@@ -3104,6 +3206,21 @@ function renderHistory() {
     let extra = '';
     if (e.pin) extra += '<div class="entry-section"><p class="entry-section-label">📌 อยากคุยกับผู้เชี่ยวชาญ</p><p class="entry-a">' + (e.pinNote ? highlight(e.pinNote, q) : '—') + '</p></div>';
     if (e.notes) extra += '<div class="entry-section"><p class="entry-section-label">NOTES</p><p class="entry-a">' + highlight(e.notes, q) + '</p></div>';
+    const ci = ciByDate[e.date] || {};
+    const ciM = [], ciN = [];
+    if (ci.m) {
+      (ci.m.musts || []).forEach(function (t, ti) { if (t && String(t).trim()) ciM.push((ti + 1) + '. ' + t); });
+      if (ci.m.plan) ciM.push(ci.m.plan);
+    }
+    if (ci.n) {
+      if (ci.n.feeling) ciN.push(ci.n.feeling);
+      if (ci.n.summary) ciN.push(ci.n.summary);
+    }
+    const ciBlock = function (label, arr) {
+      return arr.length ? '<div class="entry-section"><p class="entry-section-label">' + label + '</p>' +
+        arr.map(function (t) { return '<p class="entry-a">' + highlight(t, q) + '</p>'; }).join('') + '</div>' : '';
+    };
+    extra += ciBlock('🌅 เช็กอินเช้า', ciM) + ciBlock('🌙 เช็กอินก่อนนอน', ciN);
     if (e.intention) {
       const kb = { yes: ' <span style="color:var(--green)">✓ ทำได้</span>',
                    partial: ' <span style="color:var(--yellow)">~ ทำได้บางส่วน</span>',
@@ -3576,7 +3693,7 @@ function saveExtraNote() {
     pendingThemeTag = null;  // ใช้ครั้งเดียวจบ กันติดไปกับโน้ตอันถัดไป
     cancelExtraNoteEdit();   // บันทึกสำเร็จแล้ว ร่างไม่จำเป็นอีก ล้างทิ้งได้
     if (saveBtn) { saveBtn.textContent = 'บันทึก'; saveBtn.disabled = false; }
-    renderExtraNotes();
+    extraView = 'list'; renderExtraTab();   // เขียนเสร็จแล้วพาไปดูที่เขียนไว้
     if (activeThemeTag) renderHistory();   // อยู่หน้าหมวดอยู่ ให้เห็นของที่เพิ่งเขียนทันที
   }, 900);
 }
@@ -3586,7 +3703,7 @@ function deleteExtraNote(id) {
   saveExtraNotesArr(loadExtraNotes().filter(function (n) { return n.id !== id; }));
   const drafts = loadExtraDrafts();
   if (drafts[id]) { delete drafts[id]; saveExtraDrafts(drafts); }   // ลบโน้ตแล้ว ร่างของมันต้องไม่ค้าง
-  renderExtraNotes();
+  renderExtraTab();
   if (activeThemeTag) renderHistory();   // ลบจากหน้าทบทวนรายหมวด การ์ดต้องหายจากจอทันที ไม่ใช่ค้างจนกว่าจะสลับแท็บ
 }
 
@@ -3706,7 +3823,7 @@ function needsReview(g) { return g.level !== 'year' && g.status === 'active' && 
 function isOpenSub(g) { return g.level !== 'year' && !g.review && !periodEnded(g.level, g.period); }
 
 // ── หน้าจอซ้อนกัน: ล็อกการเลื่อนหน้าหลักตอนมีแผ่นเปิดอยู่ ──
-const GOAL_SHEETS = ['plus-sheet', 'breath-sheet', 'story-sheet', 'goal-block', 'goal-sheet', 'goal-detail', 'challenge-sheet'];
+const GOAL_SHEETS = ['plus-sheet', 'breath-sheet', 'guided-sheet', 'story-sheet', 'goal-block', 'goal-sheet', 'goal-detail', 'challenge-sheet'];
 function sheetOpen(id) { const el = document.getElementById(id); return !!el && !el.classList.contains('hidden'); }
 function showSheet(id) { document.getElementById(id).classList.remove('hidden'); syncSheets(); }
 function hideSheet(id) { document.getElementById(id).classList.add('hidden'); syncSheets(); }
@@ -3714,7 +3831,7 @@ function syncSheets() { document.body.style.overflow = GOAL_SHEETS.some(sheetOpe
 function closeTopGoalSheet() {
   for (let i = 0; i < GOAL_SHEETS.length; i++) {
     if (sheetOpen(GOAL_SHEETS[i])) {
-      ({ 'plus-sheet': closePlusSheet, 'breath-sheet': closeBreathSheet, 'story-sheet': closeStorySheet, 'goal-block': closeBlockSheet, 'goal-sheet': closeGoalSheet,
+      ({ 'plus-sheet': closePlusSheet, 'breath-sheet': closeBreathSheet, 'guided-sheet': closeGuided, 'story-sheet': closeStorySheet, 'goal-block': closeBlockSheet, 'goal-sheet': closeGoalSheet,
          'goal-detail': closeGoalDetail, 'challenge-sheet': closeChallengeSheet })[GOAL_SHEETS[i]]();
       return true;
     }
@@ -3722,7 +3839,7 @@ function closeTopGoalSheet() {
   return false;
 }
 function refreshGoalsUI() {
-  try { renderBreathCard(); renderYearbookCard(); renderLocalSummary(); } catch (err) {}
+  try { renderBreathCard(); renderHub(); renderYearbookCard(); renderLocalSummary(); } catch (err) {}
   renderGoals();
   if (sheetOpen('goal-detail')) renderGoalDetail();
   if (sheetOpen('challenge-sheet')) renderChallenge();
@@ -4305,7 +4422,7 @@ function renderPlusCard() {
   if (!el) return;
   const lic = plusLicense();
   el.textContent = lic && plusSalesOpen() ? 'เปิดแล้ว ✓ ขอบคุณที่ช่วยสนับสนุน' :
-    (IS_BETA && !prefs.betaPreviewFree ? 'เวอร์ชันทดลอง: เปิดให้ลองทุกอย่าง' : 'แบ่งเป้าเป็นก้าวเล็ก ชาเลนจ์ สมุดรายปี และพักหายใจ');
+    (IS_BETA && !prefs.betaPreviewFree ? 'เวอร์ชันทดลอง: เปิดให้ลองทุกอย่าง' : 'แบ่งเป้าเป็นก้าวเล็ก ชาเลนจ์ สมุดรายปี และเขียนแบบมีตัวนำ');
 }
 // นำเข้าไฟล์ที่มีรหัส: ตรวจก่อนค่อยเก็บ และไม่ทับรหัสที่มีอยู่แล้ว
 async function importPlusCode(code) {
@@ -4388,79 +4505,768 @@ function plusTeaser(title, sub) {
     '<button type="button" class="btn-small accent" style="width:100%;min-height:46px;margin-top:12px" onclick="openPlusSheet()">ดู Reflect Plus</button></div>';
 }
 
-// ═══ พักหายใจ (box breathing) — Plus ═══
-// 4 ช่วงช่วงละ 4 วินาที: เข้า → กลั้น → ออก → กลั้น ไม่เก็บข้อมูลอะไร
-const BR_PHASES = [
-  { t: 'หายใจเข้า', cls: 'in' }, { t: 'กลั้นไว้', cls: 'full' },
-  { t: 'หายใจออก', cls: '' }, { t: 'กลั้นไว้', cls: '' }
+// ═══ พักหายใจ (v9.43) ═══
+// เลือกแบบ → ตั้งเวลา → เตรียมตัว 5 วิ → หายใจตามวงกลม
+// แต่ละแบบคือตัวเลข 4 ช่อง s = [เข้า, กลั้น, ออก, กลั้น] หน่วยเป็นวินาที ช่องไหนเป็น 0 ข้ามไปเลย
+// two:true = หายใจเข้าสองจังหวะ ช่องที่สองกลายเป็น "เติมอีกนิด" แทน "กลั้น"
+// เก็บแค่ค่าที่ตั้งไว้ (prefs.br) ไม่เก็บว่าใช้เมื่อไหร่หรือกี่ครั้ง
+const BR_PATS = [
+  { id: 'sos', t: 'SOS เข้าสองจังหวะ', d: 'เข้าทางจมูก เติมอีกนิดให้เต็มปอด แล้วผ่อนออกยาวๆ ทางปาก', when: 'ตอนใจเต้นแรง', s: [2, 1, 6, 0], m: 1, two: true, free: true },
+  { id: 'calm', t: 'ออกยาวกว่าเข้า', d: 'ลมออกยาวกว่าลมเข้า ไม่ต้องกลั้น ทำตามง่ายที่สุด', when: 'ระหว่างวัน', s: [4, 0, 6, 0], m: 2 },
+  { id: 'even', t: 'เข้าออกเท่ากัน', d: 'ช้าและสม่ำเสมอ ประมาณ 6 ครั้งต่อนาที', when: 'อยากนิ่งๆ สักพัก', s: [5, 0, 5, 0], m: 3 },
+  { id: 'box', t: 'กล่องสี่เหลี่ยม', d: 'เข้า กลั้น ออก กลั้น เท่ากันทั้งสี่ช่วง', when: 'ก่อนอ่านหนังสือหรือก่อนสอบ', s: [4, 4, 4, 4], m: 2 },
+  { id: 'bed', t: 'ก่อนนอน 4-7-8', d: 'กลั้นนานกว่าแบบอื่น ถ้าไม่ไหวให้ลดวินาทีลง ไม่ต้องฝืน', when: 'ก่อนนอน', s: [4, 7, 8, 0], m: 2 },
+  { id: 'own', t: 'ตั้งเอง', d: 'กำหนดวินาทีเองทุกช่วง แอปจำค่าไว้ให้', when: 'มีจังหวะที่ถนัดแล้ว', s: [4, 2, 6, 0], m: 2 }
 ];
-const BR_SEC = 4;
-let brRounds = 4, brTimer = null, brState = null;
+const BR_MINS = [1, 2, 3, 5, 10];
+const BR_LIMIT = [[1, 10], [0, 10], [2, 12], [0, 10]];   // ต่ำสุด-สูงสุดของแต่ละช่อง
+const BR_PREP = 5;
+let brPick = null, brS = null, brLock = null, brAudio = null;
+
+function brPat(id) { return BR_PATS.find(function (p) { return p.id === id; }) || BR_PATS[0]; }
+function brLocked(p) { return !p.free && !isPlus(); }
+function brCfg(id) {
+  const p = brPat(id), saved = (prefs.br && prefs.br[p.id]) || {};
+  const s = p.s.map(function (def, i) {
+    const v = Array.isArray(saved.s) ? Number(saved.s[i]) : NaN;
+    return v >= BR_LIMIT[i][0] && v <= BR_LIMIT[i][1] ? Math.round(v) : def;
+  });
+  return { p: p, s: s, m: BR_MINS.indexOf(saved.m) !== -1 ? saved.m : p.m };
+}
+function brSaveCfg(id, s, m) {
+  if (!prefs.br || typeof prefs.br !== 'object') prefs.br = {};
+  prefs.br[id] = { s: s, m: m };
+  savePrefs();
+}
+function brPhases(two, s) {
+  const lo = 0.42, mid = 0.84;
+  const all = two
+    ? [{ t: 'หายใจเข้า', sec: s[0], a: lo, b: mid }, { t: 'เติมอีกนิด', sec: s[1], a: mid, b: 1 }, { t: 'ผ่อนออกยาวๆ', sec: s[2], a: 1, b: lo }, { t: 'พักไว้', sec: s[3], a: lo, b: lo }]
+    : [{ t: 'หายใจเข้า', sec: s[0], a: lo, b: 1 }, { t: 'กลั้นไว้', sec: s[1], a: 1, b: 1 }, { t: 'หายใจออก', sec: s[2], a: 1, b: lo }, { t: 'พักไว้', sec: s[3], a: lo, b: lo }];
+  return all.filter(function (x) { return x.sec > 0; });
+}
+function brPlan(two, s, m) {
+  const ph = brPhases(two, s);
+  const cyc = ph.reduce(function (t, x) { return t + x.sec; }, 0);
+  const n = Math.max(1, Math.round(m * 60 / cyc));   // จบที่ปลายรอบเสมอ ไม่ตัดกลางลมหายใจ
+  return { ph: ph, cyc: cyc, n: n, total: n * cyc };
+}
+function brClock(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+
+// ── การ์ดในแท็บเช้า/ก่อนนอน ──
 function renderBreathCard() {
   const el = document.getElementById('breath-card');
   if (!el) return;
-  el.className = isPlus() ? 'card mt-12' : 'mt-12';
-  if (isPlus()) {
-    el.innerHTML = '<span class="lbl">พักหายใจ</span>' +
-      '<p class="settings-note" style="margin:0 0 12px">หายใจเป็นจังหวะสี่เหลี่ยม 1–2 นาที ก่อนเขียนหรือก่อนนอน</p>' +
-      '<button type="button" class="btn-small accent" style="width:100%;min-height:46px" onclick="openBreathSheet()">🫁 เริ่มพักหายใจ</button>';
-  } else {
-    el.innerHTML = plusTeaser('พักหายใจเป็นส่วนหนึ่งของ Reflect Plus', 'หายใจเข้า 4 กลั้น 4 ออก 4 กลั้น 4 ตามกรอบที่ขยายและหด');
-  }
+  el.className = 'card mt-12';
+  el.innerHTML = '<span class="lbl">พักหายใจ</span>' +
+    '<p class="settings-note" style="margin:0 0 12px">มีช่วงเตรียมตัวก่อน แล้วหายใจตามวงกลม เลือกเวลาและปรับวินาทีได้</p>' +
+    '<button type="button" class="btn-small accent" style="width:100%;min-height:46px" onclick="openBreathSheet()">เริ่มพักหายใจ</button>';
 }
-function setBreathRounds(n) {
-  brRounds = n;
-  document.querySelectorAll('#br-rounds .chip').forEach(function (b) { b.classList.toggle('chip-active', Number(b.dataset.n) === n); });
-}
-function openBreathSheet() {
-  if (!isPlus()) { openPlusSheet(); return; }
+
+// ── หน้าเลือกและหน้าตั้งค่า ──
+function openBreathSheet(id) {
+  if (id && brLocked(brPat(id))) { openPlusSheet(); return; }
   stopBreath();
-  setBreathRounds(brRounds);
+  brPick = id || null;
+  renderBreathSheet();
   showSheet('breath-sheet');
+  document.getElementById('breath-sheet').scrollTop = 0;
 }
 function closeBreathSheet() { stopBreath(); hideSheet('breath-sheet'); }
-function toggleBreath() { if (brTimer) stopBreath(); else startBreath(); }
-function brShow() {
-  const p = BR_PHASES[brState.phase];
-  document.getElementById('br-phase').textContent = p.t;
-  document.getElementById('br-count').textContent = String(brState.left);
-  document.getElementById('br-round').textContent = 'รอบ ' + (brState.round + 1) + ' จาก ' + brRounds;
+function pickBreath(id) {
+  if (id && brLocked(brPat(id))) { openPlusSheet(); return; }
+  stopBreath(); brPick = id || null; renderBreathSheet();
+  document.getElementById('breath-sheet').scrollTop = 0;
 }
+function brNums(s) { return s.filter(function (x) { return x > 0; }).join(' · '); }
+function brNote() {
+  return '<p class="br-note">ช่วยให้ใจช้าลงสักครู่ ไม่ใช่การรักษา ถ้าเวียนหัวหรืออึดอัด ให้หยุดแล้วหายใจตามปกติ<br>' +
+    'ถ้ากำลังลำบากมาก โทร <a href="tel:1323">1323</a> สายด่วนสุขภาพจิต ฟรี 24 ชั่วโมง</p>';
+}
+function renderBreathSheet() {
+  const el = document.getElementById('breath-body');
+  if (!brPick) {
+    el.innerHTML = '<h2 class="gx-h">เลือกจังหวะ</h2>' + BR_PATS.map(function (p) {
+      const c = brCfg(p.id);
+      return '<button type="button" class="br-row" onclick="pickBreath(\'' + p.id + '\')"><span class="br-row-t"><b>' + esc(p.t) + '</b>' +
+        (brLocked(p) ? '<i class="gx-plus">Plus</i>' : '') + '<small>' + esc(p.when) + '</small></span><span class="br-row-n">' + brNums(c.s) + '</span></button>';
+    }).join('') + brNote();
+    return;
+  }
+  const c = brCfg(brPick), p = c.p, plan = brPlan(p.two, c.s, c.m);
+  const names = ['หายใจเข้า', p.two ? 'เติมอีกนิด' : 'กลั้น', 'หายใจออก', 'พักก่อนรอบใหม่'];
+  const changed = c.s.join() !== p.s.join() || c.m !== p.m;
+  el.innerHTML = '<button type="button" class="gx-back" onclick="pickBreath()">‹ จังหวะอื่น</button>' +
+    '<h2 class="gx-h">' + esc(p.t) + '</h2><p class="gx-p">' + esc(p.d) + '</p>' +
+    '<div class="card"><span class="lbl">นานแค่ไหน</span><div class="ls-range" style="margin:0">' + BR_MINS.map(function (m) {
+      return '<button type="button" class="chip' + (m === c.m ? ' chip-active' : '') + '" aria-pressed="' + (m === c.m) + '" onclick="setBreathMin(' + m + ')">' + m + ' นาที</button>';
+    }).join('') + '</div></div>' +
+    '<div class="card"><span class="lbl">ปรับวินาทีแต่ละช่วง</span>' + names.map(function (n, i) {
+      return '<div class="br-step"><span>' + n + '</span><span class="br-ctl">' +
+        '<button type="button" aria-label="ลด' + n + '" onclick="stepBreath(' + i + ',-1)"' + (c.s[i] <= BR_LIMIT[i][0] ? ' disabled' : '') + '>−</button>' +
+        '<b>' + (c.s[i] ? c.s[i] + ' วิ' : 'ข้าม') + '</b>' +
+        '<button type="button" aria-label="เพิ่ม' + n + '" onclick="stepBreath(' + i + ',1)"' + (c.s[i] >= BR_LIMIT[i][1] ? ' disabled' : '') + '>+</button></span></div>';
+    }).join('') +
+    '<p class="settings-note" style="margin:12px 0 0">รอบละ ' + plan.cyc + ' วิ · ' + plan.n + ' รอบ · รวม ' + brClock(plan.total) + ' นาที' +
+      (changed ? ' · <button type="button" class="gx-link" onclick="resetBreath()">กลับค่าเดิม</button>' : '') + '</p></div>' +
+    '<label class="settings-row" style="align-items:center;margin:0 4px 14px;cursor:pointer"><input type="checkbox" id="br-sound" style="width:18px;height:18px;flex-shrink:0" onchange="prefs.brSound=this.checked;savePrefs()"' + (prefs.brSound ? ' checked' : '') + '>' +
+      '<span style="font-size:14px;color:var(--muted)">มีเสียงเบาๆ ตอนเปลี่ยนช่วง เผื่ออยากหลับตา</span></label>' +
+    '<button type="button" class="btn-primary" onclick="startBreath()">เริ่ม</button>' + brNote();
+}
+function setBreathMin(m) { const c = brCfg(brPick); brSaveCfg(brPick, c.s, m); renderBreathSheet(); }
+function stepBreath(i, d) {
+  const c = brCfg(brPick), v = c.s[i] + d;
+  if (v < BR_LIMIT[i][0] || v > BR_LIMIT[i][1]) return;
+  c.s[i] = v; brSaveCfg(brPick, c.s, c.m); renderBreathSheet();
+}
+function resetBreath() { if (prefs.br) delete prefs.br[brPick]; savePrefs(); renderBreathSheet(); }
 function startBreath() {
-  brState = { round: 0, phase: 0, left: BR_SEC };
-  const box = document.getElementById('br-box');
-  box.className = 'br-box ' + BR_PHASES[0].cls;
-  document.getElementById('br-btn').textContent = 'หยุด';
-  document.querySelectorAll('#br-rounds .chip').forEach(function (b) { b.disabled = true; });
-  brShow();
-  brTimer = setInterval(brTick, 1000);
+  const c = brCfg(brPick);
+  document.getElementById('breath-sheet').scrollTop = 0;
+  brMount(document.getElementById('breath-body'), { two: c.p.two, s: c.s, m: c.m, sound: !!prefs.brSound, stop: 'จบก่อน', onStop: renderBreathSheet, onDone: renderBreathDone });
 }
-function brTick() {
-  brState.left--;
-  if (brState.left > 0) { brShow(); return; }
-  brState.phase++;
-  if (brState.phase >= BR_PHASES.length) { brState.phase = 0; brState.round++; }
-  if (brState.round >= brRounds) { finishBreath(); return; }
-  brState.left = BR_SEC;
-  document.getElementById('br-box').className = 'br-box ' + BR_PHASES[brState.phase].cls;
-  brShow();
+function renderBreathDone() {
+  document.getElementById('breath-body').innerHTML = '<div class="gx-center"><h2 class="gx-h">ครบแล้ว</h2><p class="gx-p">หายใจตามปกติต่อได้เลย</p></div>' +
+    '<button type="button" class="btn-primary" onclick="closeBreathSheet()">เสร็จ</button>' +
+    '<button type="button" class="btn-secondary" onclick="startBreath()">อีกรอบ</button>' +
+    (isReadOnly() ? '' : '<button type="button" class="btn-secondary" onclick="closeBreathSheet();openGuided(\'mood\')">เช็กอารมณ์ต่อสักนิด</button>');
 }
-function finishBreath() {
+
+// ── ตัวเดินจังหวะ: ใช้ร่วมกันทั้งหน้าพักหายใจและในโหมด SOS ──
+// นับจากเวลาที่ผ่านไปจริงทีละเฟรม พับจอหรือสลับแอปแล้วหยุดรอ กลับมาแล้วเดินต่อจากเดิม
+function brMount(root, o) {
   stopBreath();
-  document.getElementById('br-phase').textContent = 'ครบแล้ว';
-  document.getElementById('br-round').textContent = 'หายใจตามปกติต่อได้เลย';
+  const plan = brPlan(o.two, o.s, o.m);
+  root.innerHTML = '<div class="bx"><div class="bx-bar"><i></i></div><div class="bx-time"></div>' +
+    '<div class="bx-stage"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="114" class="bx-track"/><circle cx="120" cy="120" r="114" class="bx-ring" pathLength="100" transform="rotate(-90 120 120)"/></svg>' +
+    '<div class="bx-disc"></div><div class="bx-text"><div class="bx-phase" aria-live="polite"></div><div class="bx-count"></div></div></div>' +
+    '<p class="bx-sub"></p><button type="button" class="btn-secondary bx-go">พร้อมแล้ว เริ่มเลย</button>' +
+    '<button type="button" class="btn-secondary bx-stop">' + esc(o.stop) + '</button></div>';
+  const q = function (c) { return root.querySelector(c); };
+  brS = { o: o, plan: plan, prep: 0, t: 0, idx: -1, last: performance.now(), raf: 0,
+    calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+    bar: q('.bx-bar i'), time: q('.bx-time'), ring: q('.bx-ring'), disc: q('.bx-disc'), phase: q('.bx-phase'), count: q('.bx-count'), sub: q('.bx-sub'), go: q('.bx-go') };
+  brS.phase.textContent = 'เตรียมตัว';
+  brS.sub.textContent = 'นั่งหรือนอนในท่าที่สบาย ปล่อยไหล่ลง';
+  brS.disc.style.transform = 'scale(0.42)';
+  q('.bx-go').onclick = function () { if (brS) brS.prep = BR_PREP; };
+  q('.bx-stop').onclick = function () { const f = o.onStop; stopBreath(); f(); };
+  if (o.sound) brInitAudio();
+  brWake();
+  brS.raf = requestAnimationFrame(brFrame);
+}
+function brSet(el, txt) { if (el.textContent !== txt) el.textContent = txt; }   // เขียนเฉพาะตอนเปลี่ยน ไม่งั้น VoiceOver อ่านรัว
+function brFrame(now) {
+  if (!brS) return;
+  const s = brS, dt = Math.min(250, Math.max(0, now - s.last)) / 1000;
+  s.last = now;
+  if (s.prep < BR_PREP) {
+    s.prep += dt;
+    s.ring.style.strokeDashoffset = String(100 - Math.min(1, s.prep / BR_PREP) * 100);
+    brSet(s.count, String(Math.max(1, Math.ceil(BR_PREP - s.prep))));
+    brSet(s.time, 'รวม ' + brClock(s.plan.total));
+  } else {
+    s.t += dt;
+    if (s.t >= s.plan.total) { const f = s.o.onDone; stopBreath(); f(); return; }
+    let into = s.t % s.plan.cyc, i = 0;
+    while (into >= s.plan.ph[i].sec) { into -= s.plan.ph[i].sec; i++; }
+    const ph = s.plan.ph[i], f = into / ph.sec;
+    if (s.idx !== i) { if (s.idx === -1) { s.go.style.visibility = 'hidden'; brSet(s.sub, ''); } s.idx = i; brTone(ph); }
+    const e = 0.5 - Math.cos(Math.PI * f) / 2;
+    s.disc.style.transform = 'scale(' + (s.calm ? 0.8 : ph.a + (ph.b - ph.a) * e).toFixed(4) + ')';
+    s.ring.style.strokeDashoffset = String(100 - f * 100);
+    s.bar.style.width = (s.t / s.plan.total * 100).toFixed(2) + '%';
+    brSet(s.phase, ph.t);
+    brSet(s.count, String(Math.ceil(ph.sec - into)));
+    brSet(s.time, brClock(Math.floor(s.t)) + ' / ' + brClock(s.plan.total));
+  }
+  s.raf = requestAnimationFrame(brFrame);
 }
 function stopBreath() {
-  if (brTimer) clearInterval(brTimer);
-  brTimer = null; brState = null;
-  const box = document.getElementById('br-box');
-  if (!box) return;
-  box.className = 'br-box';
-  document.getElementById('br-phase').textContent = 'พร้อมเมื่อไหร่ก็กดเริ่ม';
-  document.getElementById('br-count').textContent = '';
-  document.getElementById('br-round').textContent = '';
-  document.getElementById('br-btn').textContent = 'เริ่ม';
-  document.querySelectorAll('#br-rounds .chip').forEach(function (b) { b.disabled = false; });
+  if (brS) cancelAnimationFrame(brS.raf);
+  brS = null;
+  if (brLock) { try { brLock.release(); } catch (err) {} brLock = null; }
+}
+// กันจอดับระหว่างหายใจ เครื่องที่ไม่รองรับก็ข้ามไป
+async function brWake() {
+  try {
+    if (!navigator.wakeLock) return;
+    const l = await navigator.wakeLock.request('screen');
+    if (brS) brLock = l; else l.release();
+  } catch (err) {}
+}
+function brInitAudio() {
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!brAudio && A) brAudio = new A(); if (brAudio) brAudio.resume(); } catch (err) { brAudio = null; }
+}
+function brTone(ph) {
+  if (!brS.o.sound || !brAudio) return;
+  try {
+    const t = brAudio.currentTime, o = brAudio.createOscillator(), g = brAudio.createGain();
+    o.frequency.value = ph.b > ph.a ? 330 : (ph.b < ph.a ? 220 : 277);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    o.connect(g); g.connect(brAudio.destination); o.start(t); o.stop(t + 1.4);
+  } catch (err) {}
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// v9.43 — เขียนแบบมีตัวนำ (แท็บเสริม)
+// ═══════════════════════════════════════════════════════════════════
+// แต่ละโหมดคือ "รายการหน้า" (steps) ใน GUIDES — อยากเพิ่มโหมดใหม่ แค่เพิ่มข้อมูลในรายการ ไม่ต้องเขียนโค้ดเพิ่ม
+// ชนิดของหน้า (ty):  info = อ่านอย่างเดียว · text = เขียน · list = หลายช่องสั้นๆ · chips = แตะเลือกหลายข้อ
+//                    feel = เลือกความรู้สึก · scale = 1-5 · area = 1-5 + เขียนเพิ่ม · breath = หายใจ · ground = แตะนับ 5-4-3-2-1
+//                    pickq = เลือกคำถามจากรายการ · q1 = ตอบคำถามที่เลือกมา · sospick/say = เฉพาะ SOS
+// ผลลัพธ์ถูกแปลงเป็นข้อความธรรมดาแล้วเก็บใน "บันทึกเสริม" ที่มีอยู่เดิม — export, 🔒, ค้นหา, แก้ไข ใช้ของเดิมได้หมด
+// ⚠️ ข้อความชุดนี้เป็นเนื้อหาสุขภาพจิต ต้องให้ผู้เชี่ยวชาญดูก่อนเปิดขาย
+const K_GDRAFT = 'reflect_guided_drafts_v1';
+const GD_FEELS = [
+  ['สบายใจ', ['สงบ', 'มีความสุข', 'โล่งใจ', 'ภูมิใจ', 'ขอบคุณ', 'มีความหวัง']],
+  ['เครียด เหนื่อย', ['เครียด', 'กดดัน', 'เหนื่อย', 'หมดแรง', 'หมดไฟ', 'หัวแน่น']],
+  ['กังวล กลัว', ['กังวล', 'กลัว', 'ตื่นตระหนก', 'ฟุ้งซ่าน', 'ไม่มั่นใจ']],
+  ['เศร้า', ['เศร้า', 'เหงา', 'ผิดหวัง', 'น้อยใจ', 'รู้สึกผิด', 'ว่างเปล่า']],
+  ['โกรธ', ['โกรธ', 'หงุดหงิด', 'รำคาญ', 'อิจฉา']]
+];
+const GD_FEEL_ALL = GD_FEELS.reduce(function (a, g) { return a.concat(g[1]); }, []);
+const GD_WHY = ['เรียนหรือสอบ', 'งานที่ค้าง', 'ครอบครัว', 'เพื่อน', 'ความรัก', 'เงิน', 'สุขภาพ', 'นอนไม่พอ', 'เรื่องที่ผ่านไปแล้ว', 'เรื่องที่ยังไม่เกิด', 'ไม่รู้เหมือนกัน'];
+const GD_FORCE = ['เบาๆ', 'พอไหว', 'กลางๆ', 'แรง', 'ท่วมมาก'];
+const GD_BELIEVE = ['ไม่เชื่อ', 'นิดหน่อย', 'ครึ่งๆ', 'มาก', 'เต็มที่'];
+const GD_GOOD = ['แย่มาก', 'ไม่ค่อยดี', 'กลางๆ', 'ดี', 'ดีมาก'];
+
+const SOS_KINDS = {
+  panic: { t: 'ใจเต้นแรง ตื่นตระหนก', say: ['สิ่งที่เป็นอยู่ตอนนี้น่ากลัวมาก แต่มันจะไม่แรงแบบนี้ตลอด ช่วงที่แรงที่สุดมักผ่านไปในไม่กี่นาที', 'ไม่ต้องสู้กับมัน อยู่กับหน้าจอนี้ไปทีละหน้าก็พอ'], q: 'ก่อนหน้านี้เกิดอะไรขึ้น' },
+  stress: { t: 'เครียด ทุกอย่างเข้ามาพร้อมกัน', say: ['ตอนที่ทุกอย่างเข้ามาพร้อมกัน จะรู้สึกเหมือนต้องแก้ทุกเรื่องเดี๋ยวนี้', 'ตอนนี้ยังไม่ต้องแก้อะไร พักสักสองนาทีก่อน'], q: 'เรื่องไหนหนักที่สุดตอนนี้' },
+  worry: { t: 'กังวล หยุดคิดไม่ได้', say: ['ความคิดกำลังวิ่งไปข้างหน้าเร็วมาก ลองพามันกลับมาที่ตรงนี้ก่อน', 'เรื่องที่กังวลยังรอได้ ค่อยกลับไปดูตอนใจช้าลงแล้ว'], q: 'อะไรวนอยู่ในหัว' },
+  sad: { t: 'เศร้า อยากร้องไห้', say: ['ร้องไห้ได้เลย ไม่ต้องรีบหาย', 'ตอนนี้ไม่ต้องอธิบายให้ใครฟังก็ได้'], q: 'ถ้ามีคนนั่งฟังอยู่ข้างๆ อยากบอกเขาว่าอะไร' },
+  anger: { t: 'โกรธ เหมือนจะระเบิด', say: ['โกรธได้ ความโกรธมักบอกว่ามีบางอย่างสำคัญกับเรา', 'ยังไม่ต้องตอบแชทหรือตัดสินใจอะไรตอนนี้ รอให้แรงมันลดลงก่อน'], q: 'อะไรทำให้โกรธขนาดนี้' },
+  numb: { t: 'ชา ว่างเปล่า ไม่รู้สึกอะไร', say: ['บางครั้งใจก็เงียบลงเอง ตอนที่ทุกอย่างมันเยอะเกินไป', 'ไม่ต้องพยายามรู้สึกอะไร ค่อยๆ กลับมาอยู่กับร่างกายทีละนิด'], q: 'ช่วงนี้แบกอะไรไว้คนเดียวอยู่ไหม' }
+};
+const GD_GROUND = [
+  [5, 'อย่างที่มองเห็น', 'มองไปรอบตัวช้าๆ'], [4, 'อย่างที่สัมผัสได้', 'เช่น พื้นใต้เท้า เสื้อที่ใส่อยู่'], [3, 'เสียงที่ได้ยิน', 'ใกล้หรือไกลก็ได้'],
+  [2, 'กลิ่น', 'ถ้าไม่มี นึกถึงกลิ่นที่ชอบแทน'], [1, 'รสในปาก', 'หรือจิบน้ำสักอึก']
+];
+const GD_LINES = [
+  'วันนี้ทำได้เท่านี้ ก็เท่านี้ก่อน', 'เหนื่อยแปลว่าแบกอะไรอยู่ ลองดูว่ามีชิ้นไหนวางได้บ้าง', 'ไม่ต้องเข้าใจตัวเองให้ครบภายในวันนี้',
+  'ช้าได้ ถ้ายังไปทางที่อยากไป', 'ความรู้สึกเปลี่ยนไปเรื่อยๆ ทั้งอันที่ชอบและอันที่ไม่ชอบ', 'พักแล้วค่อยไปต่อ ก็ยังนับว่าไปต่อ',
+  'คุยกับตัวเองเหมือนคุยกับเพื่อนที่เหนื่อยมา', 'หลายเรื่องที่ผ่านมาแล้ว เคยเป็นเรื่องที่คิดว่าผ่านไม่ได้', 'บางวันแค่ลุกจากเตียงก็นับ',
+  'การขอให้คนช่วย ก็เป็นวิธีแก้ปัญหาแบบหนึ่ง', 'คนอื่นไปเร็ว ไม่ได้ทำให้เราช้าลง', 'เรื่องที่ยังไม่รู้คำตอบ รอก่อนได้',
+  'ใจดีกับตัวเองสักเรื่อง เรื่องเล็กก็ได้', 'วันที่ไม่มีอะไรเกิดขึ้น บางทีก็เป็นวันที่ดี'
+];
+const GD_THEMES = [
+  ['การพัก', ['พักแบบไหนที่พักแล้วหายเหนื่อยจริงๆ', 'ครั้งล่าสุดที่ไม่ได้ทำอะไรเลยโดยไม่รู้สึกผิดคือเมื่อไหร่', 'ร่างกายบอกยังไงว่าถึงเวลาหยุด', 'มีอะไรที่เรียกว่าพัก แต่ทำแล้วเหนื่อยกว่าเดิมไหม', 'ถ้ามีเวลาว่างหนึ่งบ่าย อยากใช้ยังไง', 'ใครหรืออะไรทำให้พักได้ยาก', 'สัปดาห์หน้าจะจองเวลาพักไว้ตรงไหน']],
+  ['คนรอบตัว', ['ช่วงนี้คุยกับใครแล้วรู้สึกเบาขึ้น', 'มีใครที่คิดถึงแต่ยังไม่ได้ทักไหม', 'เวลาอยู่กับใครแล้วเป็นตัวเองได้มากที่สุด', 'ครั้งล่าสุดที่มีคนช่วยเราเป็นเรื่องอะไร', 'มีเรื่องไหนที่อยากให้คนใกล้ตัวเข้าใจมากขึ้น', 'เราเป็นเพื่อนแบบไหนในสายตาเพื่อน', 'อยากดูแลความสัมพันธ์ไหนให้ดีขึ้น เริ่มจากอะไรได้']],
+  ['ความกล้า', ['เรื่องที่เคยกลัวแต่ตอนนี้ทำได้แล้วคืออะไร', 'ตอนนี้มีอะไรที่อยากพูดแต่ยังไม่กล้า', 'กล้าของเราหน้าตาเป็นยังไง เสียงดังหรือเงียบๆ', 'ใครทำให้รู้สึกกล้าขึ้น เพราะอะไร', 'ถ้าผิดพลาดแล้วไม่มีใครหัวเราะ จะลองทำอะไร', 'มีเรื่องไหนที่การบอกว่าไม่ ต้องใช้ความกล้ามาก', 'พรุ่งนี้จะกล้าขึ้นอีกนิดเรื่องอะไรดี']],
+  ['เรื่องเล็กๆ', ['วันนี้มีอะไรเล็กๆ ที่ทำให้ยิ้ม', 'เสียงไหนที่ได้ยินแล้วสบายใจ', 'ของชิ้นเล็กที่ใช้ทุกวันแล้วชอบคืออะไร', 'มื้อไหนในสัปดาห์นี้ที่จำได้', 'กิจวัตรเล็กๆ อะไรที่ทำให้วันเป็นวันของเรา', 'มีใครทำอะไรเล็กๆ ให้โดยไม่ได้ขอไหม', 'ถ้าเก็บภาพจากสัปดาห์นี้ได้ภาพเดียว จะเป็นภาพอะไร']],
+  ['เราเมื่อก่อนกับตอนนี้', ['ตอนเด็กชอบทำอะไรที่ตอนนี้ไม่ได้ทำแล้ว', 'ความคิดไหนที่เคยเชื่อมาก แต่ตอนนี้ไม่เชื่อแล้ว', 'อะไรในตัวเราที่ไม่เคยเปลี่ยนเลย', 'เราเมื่อสามปีก่อนจะตกใจกับเรื่องอะไรของเราตอนนี้', 'นิสัยไหนที่ภูมิใจว่าเปลี่ยนได้', 'มีอะไรของตัวเองเมื่อก่อนที่อยากได้คืน', 'อีกสามปี อยากให้ตัวเองมองกลับมาแล้วพูดว่าอะไร']],
+  ['วางลงบ้าง', ['ตอนนี้แบกเรื่องอะไรที่ไม่ใช่ของเราอยู่ไหม', 'มีความคาดหวังไหนที่เหนื่อยกับมันมานาน', 'ถ้าต้องตัดออกหนึ่งอย่างจากตารางสัปดาห์นี้ จะตัดอะไร', 'มีเรื่องไหนที่อยากให้อภัยตัวเอง', 'ของชิ้นไหนที่เก็บไว้เพราะเสียดาย ไม่ใช่เพราะใช้', 'อะไรที่ควบคุมไม่ได้ แต่ยังพยายามอยู่', 'พอวางลงแล้ว มือจะว่างไปทำอะไร']]
+];
+
+const GUIDES = [
+  // ── ตอนใจหนัก ──
+  { id: 'sos', cat: 'heavy', ic: 'ring', t: 'SOS ตอนไม่ไหว', d: 'แตะตามไปทีละหน้า แทบไม่ต้องพิมพ์', min: 4, free: true, steps: [
+    { k: 'kind', ty: 'sospick', q: 'ตอนนี้ใกล้แบบไหนที่สุด' },
+    { k: 's1', ty: 'scale', q: 'แรงแค่ไหน', lab: 'ความแรงตอนแรก', labs: GD_FORCE, auto: true },
+    { ty: 'say' },
+    { ty: 'breath', q: 'หายใจไปด้วยกันหนึ่งนาที', s: [3, 0, 5, 0], m: 1 },
+    { ty: 'ground', q: 'กลับมาอยู่ตรงนี้' },
+    { k: 'why', ty: 'chips', q: 'มันมาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', hint: 'เลือกได้หลายข้อ ไม่แน่ใจก็ข้ามได้', opts: GD_WHY },
+    { k: 'txt', ty: 'text', q: function (a) { return (SOS_KINDS[a.kind] || SOS_KINDS.stress).q; }, hint: 'จะสั้น จะยาว หรือข้ามไปเลยก็ได้', noFocus: true },
+    { k: 's2', ty: 'scale', q: 'แล้วตอนนี้ล่ะ แรงแค่ไหน', lab: 'ความแรงหลังจากนั้น', labs: GD_FORCE, auto: true },
+    { k: 'next', ty: 'chips', q: 'ต่อจากนี้ อยากทำอะไรให้ตัวเอง', lab: 'จะทำต่อ', opts: ['ดื่มน้ำ', 'เดินไปที่โล่งๆ', 'ทักหาคนที่ไว้ใจ', 'นอนพัก', 'ฟังเพลง', 'กินอะไรสักหน่อย', 'กลับไปทำงานทีละอย่าง'], helpIf: 's2' }
+  ] },
+  { id: 'dump', cat: 'heavy', ic: 'wave', t: 'เทความคิดออกมา', d: 'หัวแน่น คิดอะไรอยู่ก็พิมพ์ให้หมด', min: 5, free: true, intro: ['พอความคิดออกมาอยู่ข้างนอก หัวจะมีที่ว่างขึ้น', 'ไม่ต้องเรียบเรียง ไม่ต้องสะกดถูก เขียนเสร็จแล้วจะเก็บหรือทิ้งก็ได้'], steps: [
+    { k: 'a', ty: 'text', q: 'เทออกมาให้หมด', hint: 'คิดอะไรอยู่ก็พิมพ์ไปเลย เรื่องเดียวหรือสิบเรื่องก็ได้', big: true },
+    { k: 'b', ty: 'text', q: 'ในนี้มีเรื่องไหนที่ต้องทำจริงๆ ไหม', hint: 'ถ้ามี เขียนแค่ก้าวแรก ที่เหลือวางไว้ตรงนี้ก่อนได้' }
+  ] },
+  { id: 'safe', cat: 'heavy', ic: 'home', t: 'ที่ที่ปลอดภัยของฉัน', d: 'นึกภาพที่ที่อยู่แล้วสบายใจ', min: 4, free: true, intro: ['ลองสร้างที่ที่หนึ่งขึ้นมาในหัว ที่ที่เข้าไปแล้วไม่มีใครเร่ง', 'วันไหนไม่ไหว จะได้กลับไปพักตรงนั้นได้'], steps: [
+    { ty: 'info', q: 'เลือกที่ที่หนึ่ง', p: ['จะเป็นที่จริงหรือที่ในจินตนาการก็ได้ ห้องนอน บ้านยาย ริมทะเล หรือที่ที่ไม่มีอยู่จริง', 'ถ้ายังนึกไม่ออก เลือกที่ที่หายใจได้สะดวกที่สุดก็พอ'] },
+    { ty: 'info', q: 'มองไปรอบๆ', p: ['แสงตรงนั้นเป็นยังไง มีสีอะไรบ้าง', 'อะไรอยู่ใกล้ตัวที่สุด'] },
+    { ty: 'info', q: 'ลองฟัง', p: ['มีเสียงลม เสียงคน เสียงเพลงเบาๆ หรือเงียบสนิท'] },
+    { ty: 'info', q: 'รับรู้ด้วยร่างกาย', p: ['อากาศอุ่นหรือเย็น มือแตะโดนอะไรอยู่ มีกลิ่นอะไรลอยมาไหม', 'อยู่ตรงนั้นสักครู่ ไม่ต้องรีบไปหน้าถัดไป'] },
+    { k: 'a', ty: 'text', q: 'จดที่นี่ไว้หน่อย', hint: 'มันเป็นยังไง อะไรทำให้รู้สึกปลอดภัย ครั้งหน้าจะได้กลับมาเร็วขึ้น' }
+  ] },
+  { id: 'calm', cat: 'heavy', ic: 'anchor', t: 'ค่อยๆ ตั้งหลัก', d: 'แยกเรื่องที่ทำได้ ออกจากเรื่องที่ต้องปล่อย', min: 6, intro: ['สำหรับตอนที่เครียดแต่ยังพอมีแรงคิด', 'ไปทีละหน้า หน้าไหนไม่อยากตอบก็ข้ามได้'], steps: [
+    { k: 'a', ty: 'text', q: 'ตอนนี้อยู่ที่ไหน รอบตัวมีอะไรบ้าง', hint: 'เริ่มจากสิ่งที่เห็นตรงหน้า ให้ใจกลับมาอยู่ที่นี่ก่อน' },
+    { k: 'b', ty: 'text', q: 'อะไรกดอยู่ตอนนี้' },
+    { k: 'c', ty: 'text', q: 'ส่วนไหนที่เราทำอะไรกับมันได้' },
+    { k: 'd', ty: 'text', q: 'ส่วนไหนที่อยู่นอกมือเรา', hint: 'เช่น ความคิดของคนอื่น หรือผลที่ออกมาแล้ว' },
+    { k: 'e', ty: 'text', q: 'ก้าวที่เล็กที่สุดที่ทำได้วันนี้คืออะไร' }
+  ] },
+  { id: 'worry', cat: 'heavy', ic: 'cloud', t: 'จับความกังวล', d: 'ดูว่ากังวลอะไร และพากันไปไหน', min: 5, intro: ['ความกังวลจะเบาลงนิดหนึ่ง ตอนที่เห็นมันชัดๆ', 'จดก่อน ยังไม่ต้องแก้'], steps: [
+    { k: 'a', ty: 'text', q: 'ตอนนี้กังวลเรื่องอะไร', hint: 'จดไว้เฉยๆ เรื่องละบรรทัดก็ได้' },
+    { k: 'b', ty: 'chips', q: 'พอกังวลแล้วมักทำอะไร', lab: 'พอกังวลแล้วมัก', opts: ['คิดวนซ้ำ', 'เลื่อนมือถือ', 'เลี่ยงไม่ทำ', 'ถามคนอื่นซ้ำๆ', 'กินเยอะขึ้นหรือน้อยลง', 'นอนไม่หลับ', 'หงุดหงิดใส่คนอื่น'] },
+    { k: 'c', ty: 'scale', q: 'คิดว่ามันจะเกิดขึ้นจริงแค่ไหน', lab: 'โอกาสที่จะเกิดขึ้นจริง', labs: ['แทบไม่มี', 'น้อย', 'ครึ่งๆ', 'มาก', 'แน่นอน'] },
+    { k: 'd', ty: 'text', q: 'ถ้ามันเกิดขึ้นจริง จะรับมือยังไงได้บ้าง', hint: 'นึกถึงคนที่ช่วยได้ด้วย' },
+    { k: 'e', ty: 'text', q: 'เรื่องนี้รอไปคิดตอนไหนได้', hint: 'เช่น พรุ่งนี้หลังเลิกเรียน 15 นาที แล้วตอนนี้วางไว้ก่อน' }
+  ] },
+  { id: 'reframe', cat: 'heavy', ic: 'turn', t: 'มองความคิดอีกมุม', d: 'ตรวจความคิดแย่ๆ ว่าจริงแค่ไหน', min: 7, intro: ['เวลาอารมณ์แรง ความคิดแรกมักโหดกับเราเกินจริง', 'ลองแยกสิ่งที่เกิดขึ้น ออกจากสิ่งที่เราคิดถึงมัน'], steps: [
+    { k: 'a', ty: 'text', q: 'เกิดอะไรขึ้น', hint: 'เอาแค่ข้อเท็จจริง เหมือนมีกล้องถ่ายไว้' },
+    { k: 'b', ty: 'text', q: 'ตอนนั้นคิดอะไรขึ้นมาทันที' },
+    { k: 'c', ty: 'scale', q: 'เชื่อความคิดนั้นแค่ไหน', lab: 'เชื่อความคิดนั้นตอนแรก', labs: GD_BELIEVE },
+    { k: 'd', ty: 'text', q: 'มีอะไรที่บอกว่าความคิดนี้จริง' },
+    { k: 'e', ty: 'text', q: 'มีอะไรที่ไม่ตรงกับความคิดนี้', hint: 'แม้แค่ครั้งเดียวก็นับ' },
+    { k: 'f', ty: 'text', q: 'ถ้าเพื่อนสนิทคิดแบบนี้ จะบอกเขาว่าอะไร' },
+    { k: 'g', ty: 'text', q: 'เขียนความคิดนั้นใหม่ ให้ยุติธรรมกับตัวเองขึ้น' },
+    { k: 'h', ty: 'scale', q: 'ตอนนี้ยังเชื่อความคิดแรกแค่ไหน', lab: 'เชื่อความคิดแรกหลังเขียน', labs: GD_BELIEVE }
+  ] },
+  { id: 'stress', cat: 'heavy', ic: 'gauge', t: 'เข้าใจความเครียด', d: 'มาจากไหน และครั้งก่อนอะไรช่วยได้', min: 5, intro: ['ความเครียดของแต่ละคนมีทางเข้าไม่เหมือนกัน', 'ถ้ารู้ทางเข้าของตัวเอง ครั้งหน้าจะเห็นมันเร็วขึ้น'], steps: [
+    { k: 'a', ty: 'chips', q: 'ช่วงนี้เครียดจากอะไรบ้าง', lab: 'เครียดจาก', opts: GD_WHY },
+    { k: 'b', ty: 'text', q: 'สัญญาณแรกที่บอกว่าเริ่มเครียดคืออะไร', hint: 'เช่น ปวดไหล่ นอนดึก พูดน้อยลง' },
+    { k: 'c', ty: 'text', q: 'ครั้งก่อนที่เครียดแบบนี้ อะไรช่วยได้' },
+    { k: 'd', ty: 'text', q: 'มีอะไรที่ตัดออก เลื่อน หรือขอให้คนช่วยได้บ้าง' }
+  ] },
+  { id: 'fear', cat: 'heavy', ic: 'peak', t: 'กล้ากว่าที่กลัว', d: 'แกะความกลัวออกมาดูทีละชิ้น', min: 8, intro: ['เรื่องที่กลัวมักน่ากลัวที่สุดตอนที่ยังมองไม่ชัด', 'ลองเขียนให้ละเอียด แล้วดูว่ายังน่ากลัวเท่าเดิมไหม'], steps: [
+    { k: 'a', ty: 'text', q: 'อยากทำอะไร แต่ยังกลัวอยู่' },
+    { k: 'b', ty: 'list', q: 'ที่แย่ที่สุดซึ่งอาจเกิดขึ้นคืออะไร', n: 3 },
+    { k: 'c', ty: 'text', q: 'ป้องกันอะไรได้บ้าง' },
+    { k: 'd', ty: 'text', q: 'ถ้าเกิดขึ้นจริง จะแก้ยังไง ใครช่วยได้' },
+    { k: 'e', ty: 'text', q: 'ถ้าลองแล้วไปได้ดีแค่ครึ่งเดียว จะได้อะไร' },
+    { k: 'f', ty: 'text', q: 'ถ้าไม่ทำอะไรเลย อีกหนึ่งปีจะเป็นยังไง' }
+  ] },
+  { id: 'dream', cat: 'heavy', ic: 'moon', t: 'หลังฝันร้าย', d: 'ไม่ต้องเล่าฝันซ้ำ แค่เปลี่ยนตอนจบ', min: 4, intro: ['ตื่นแล้ว อยู่ตรงนี้แล้ว', 'ลองมองรอบห้อง ขยับนิ้วมือนิ้วเท้า แตะผ้าห่มหรือหมอนดู'], steps: [
+    { k: 'a', ty: 'feel', q: 'ฝันทิ้งความรู้สึกอะไรไว้', lab: 'ความรู้สึกที่เหลืออยู่' },
+    { k: 'b', ty: 'text', q: 'ถ้าเปลี่ยนตอนจบได้ อยากให้จบยังไง', hint: 'แปลกแค่ไหนก็ได้ ฝันนี้เป็นของเรา' },
+    { k: 'c', ty: 'text', q: 'ตอนนี้อะไรจะช่วยให้รู้สึกปลอดภัยขึ้น', hint: 'เช่น เปิดไฟหัวเตียง ดื่มน้ำ ทักหาใครสักคน' },
+    { ty: 'info', q: 'ถ้าฝันแบบเดิมกลับมาบ่อยๆ', p: ['หรือฝันถึงเรื่องที่เคยเกิดขึ้นจริงจนไม่อยากนอน ลองเล่าให้หมอหรือนักจิตวิทยาฟัง เรื่องนี้มีวิธีช่วย'] }
+  ] },
+  // ── ทุกวัน ──
+  { id: 'mood', cat: 'daily', ic: 'face', t: 'เช็กอารมณ์ตอนนี้', d: 'รู้สึกอะไร เพราะอะไร ต้องการอะไร', min: 2, free: true, steps: [
+    { k: 'a', ty: 'feel', q: 'ตอนนี้รู้สึกอะไรบ้าง', lab: 'รู้สึก' },
+    { k: 'b', ty: 'scale', q: 'รู้สึกแรงแค่ไหน', lab: 'ความแรง', labs: GD_FORCE },
+    { k: 'c', ty: 'chips', q: 'มาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', opts: GD_WHY },
+    { k: 'd', ty: 'text', q: 'อยากเล่าเพิ่มไหม', hint: 'ข้ามได้ถ้าไม่มี' },
+    { k: 'e', ty: 'chips', q: 'ตอนนี้ต้องการอะไร', lab: 'ต้องการ', opts: ['พัก', 'คนรับฟัง', 'อยู่เงียบๆ', 'ขยับตัว', 'กินอะไรดีๆ', 'ทำงานให้เสร็จ', 'กำลังใจ', 'ไม่ต้องการอะไร'] }
+  ] },
+  { id: 'grat', cat: 'daily', ic: 'heart', t: 'ขอบคุณสามอย่าง', d: 'เรื่องเล็กแค่ไหนก็ได้', min: 3, free: true, steps: [
+    { k: 'a', ty: 'list', q: 'วันนี้อยากขอบคุณอะไรบ้าง', hint: 'เช่น ข้าวอร่อย ฝนหยุดพอดี เพื่อนส่งมีมมาให้', n: 3 },
+    { k: 'b', ty: 'text', q: 'ข้อไหนมีความหมายที่สุด เพราะอะไร' },
+    { k: 'c', ty: 'text', q: 'มีใครที่อยากบอกขอบคุณไหม', hint: 'เขียนไว้ตรงนี้ก่อน แล้วค่อยก๊อปไปส่งก็ได้' }
+  ] },
+  { id: 'endday', cat: 'daily', ic: 'dusk', t: 'ปิดวัน', d: 'เก็บเรื่องดี แล้ววางที่เหลือก่อนนอน', min: 4, free: true, steps: [
+    { k: 'a', ty: 'list', q: 'วันนี้มีอะไรที่ผ่านไปด้วยดี', n: 3 },
+    { k: 'b', ty: 'text', q: 'วันนี้ได้รู้อะไรเพิ่ม', hint: 'เรื่องตัวเองหรือเรื่องอื่นก็ได้' },
+    { k: 'c', ty: 'text', q: 'พรุ่งนี้อยากทำอะไรต่างจากวันนี้หนึ่งอย่าง' },
+    { k: 'd', ty: 'text', q: 'มีอะไรอยากวางไว้ตรงนี้ก่อนเข้านอน' }
+  ] },
+  { id: 'boost', cat: 'daily', ic: 'spark', t: 'เติมกำลังใจ', d: 'สั้นๆ สำหรับวันที่ไม่ค่อยมั่นใจ', min: 3, steps: [
+    { k: 'a', ty: 'text', q: 'ช่วงนี้ทำอะไรได้ดีบ้าง', hint: 'ถ้านึกไม่ออก ลองนึกว่าเดือนก่อนมีอะไรที่ยังทำไม่ได้' },
+    { k: 'b', ty: 'text', q: 'ล่าสุดยิ้มเพราะอะไร' },
+    { k: 'c', ty: 'text', q: 'วันที่แย่กว่านี้ ผ่านมาได้ยังไง' },
+    { k: 'd', ty: 'text', q: 'ตอนนี้อยากได้ยินประโยคไหน', hint: 'เขียนให้ตัวเองได้เลย' }
+  ] },
+  { id: 'checkup', cat: 'daily', ic: 'bars', t: 'สำรวจใจ 7 ด้าน', d: 'ให้คะแนน แล้วเทียบกับครั้งก่อน', min: 7, intro: ['ไล่ดูทีละด้าน ให้คะแนน 1 ถึง 5 แล้วเขียนเพิ่มถ้าอยาก', 'เป็นการทบทวนตัวเอง ไม่ใช่แบบประเมินโรค ทำเดือนละครั้งก็พอเห็นความเปลี่ยนแปลง'], steps: [
+    { k: 'focus', ty: 'area', q: 'สมาธิ', hint: 'ช่วงนี้จดจ่อกับอะไรได้นานแค่ไหน' },
+    { k: 'mood', ty: 'area', q: 'อารมณ์', hint: 'วันส่วนใหญ่รู้สึกยังไง' },
+    { k: 'energy', ty: 'area', q: 'แรง', hint: 'ตื่นมาแล้วมีแรงใช้ชีวิตไหม' },
+    { k: 'sleep', ty: 'area', q: 'การนอน', hint: 'หลับง่ายไหม ตื่นมาแล้วสดชื่นหรือเปล่า' },
+    { k: 'calm', ty: 'area', q: 'ความสงบ', hint: 'ใจตึงบ่อยแค่ไหน คะแนนน้อยคือตึงบ่อย' },
+    { k: 'people', ty: 'area', q: 'คนรอบตัว', hint: 'มีคนที่คุยได้จริงๆ ไหม' },
+    { k: 'balance', ty: 'area', q: 'สมดุล', hint: 'มีเวลาให้เรียน พัก และเรื่องที่ชอบพอไหม' }
+  ] },
+  // ── คิดให้ลึก ──
+  { id: 'why5', cat: 'deep', ic: 'steps', t: 'ทำไม 5 ชั้น', d: 'ถามทำไมซ้ำๆ จนเจอต้นเรื่อง', min: 6, intro: ['เริ่มจากเรื่องหนึ่งเรื่อง แล้วถามว่าทำไมต่อจากคำตอบเดิมไปเรื่อยๆ', 'บางครั้งต้นเรื่องอยู่คนละที่กับที่คิดไว้ตอนแรก'], steps: [
+    { k: 'a', ty: 'text', q: 'อยากเข้าใจเรื่องไหนให้ลึกขึ้น', hint: 'ความรู้สึก นิสัย หรือปัญหาที่วนกลับมาบ่อยๆ' },
+    { k: 'w1', ty: 'text', q: 'ทำไมถึงเป็นแบบนั้น', lab: 'ทำไม ชั้นที่ 1', prev: true },
+    { k: 'w2', ty: 'text', q: 'แล้วทำไมถึงเป็นแบบนี้', lab: 'ทำไม ชั้นที่ 2', prev: true },
+    { k: 'w3', ty: 'text', q: 'ทำไมอีก', lab: 'ทำไม ชั้นที่ 3', prev: true },
+    { k: 'w4', ty: 'text', q: 'ลึกลงไปกว่านั้น เพราะอะไร', lab: 'ทำไม ชั้นที่ 4', prev: true, hint: 'ถ้าตันแล้ว ข้ามได้' },
+    { k: 'w5', ty: 'text', q: 'ชั้นสุดท้าย ทำไม', lab: 'ทำไม ชั้นที่ 5', prev: true, hint: 'ถ้าตันแล้ว ข้ามได้' },
+    { k: 'z', ty: 'text', q: 'พอมาถึงตรงนี้ เห็นอะไรที่ตอนแรกไม่เห็น' }
+  ] },
+  { id: 'letter', cat: 'deep', ic: 'mail', t: 'จดหมายที่ไม่ต้องส่ง', d: 'บอกใครสักคนในสิ่งที่ยังไม่ได้บอก', min: 6, intro: ['เขียนถึงใครก็ได้ รวมถึงคนที่ไม่ได้คุยกันแล้ว หรือตัวเอง', 'ไม่มีใครเห็นนอกจากคุณ เขียนเสร็จแล้วทิ้งก็ได้'], steps: [
+    { k: 'a', ty: 'text', q: 'ถึงใคร', short: true },
+    { k: 'b', ty: 'text', q: 'อยากบอกเขาว่าอะไร', hint: 'เขียนตรงๆ ได้เลย', big: true },
+    { k: 'c', ty: 'text', q: 'ถ้าเขาเข้าใจทั้งหมด อยากให้เขาตอบว่าอะไร' }
+  ] },
+  { id: 'lastyear', cat: 'deep', ic: 'past', t: 'ปีก่อนช่วงนี้', d: 'ดูว่าเดินมาไกลแค่ไหน', min: 5, steps: [
+    { k: 'a', ty: 'text', q: 'ปีก่อนช่วงนี้อยู่ที่ไหน ทำอะไรอยู่' },
+    { k: 'b', ty: 'text', q: 'ตอนนั้นกังวลเรื่องอะไร แล้วเรื่องนั้นจบยังไง' },
+    { k: 'c', ty: 'text', q: 'อะไรเปลี่ยนไปมากที่สุด' },
+    { k: 'd', ty: 'text', q: 'อยากบอกอะไรกับตัวเองตอนนั้น' }
+  ] },
+  { id: 'nextyear', cat: 'deep', ic: 'future', t: 'อีกหนึ่งปีข้างหน้า', d: 'นึกถึงวันธรรมดาวันหนึ่งในปีหน้า', min: 5, steps: [
+    { k: 'a', ty: 'text', q: 'วันธรรมดาวันหนึ่งในอีกหนึ่งปี ตื่นมาแล้วเป็นยังไง' },
+    { k: 'b', ty: 'text', q: 'หวังว่าตอนนั้นอะไรจะผ่านไปแล้ว' },
+    { k: 'c', ty: 'text', q: 'อยากให้อะไรยังอยู่เหมือนเดิม' },
+    { k: 'd', ty: 'text', q: 'เดือนนี้เริ่มอะไรเล็กๆ ได้บ้าง' }
+  ] },
+  // ── เปิดจากการ์ดเฉพาะ ไม่ขึ้นในตาราง ──
+  { id: 'line', ic: 'mail', t: 'ประโยคชวนคิด', free: true, steps: [
+    { ty: 'pickq', q: 'อยากเขียนถึงประโยคนี้ในมุมไหน', opts: ['ประโยคนี้ทำให้นึกถึงเรื่องอะไรในชีวิตตอนนี้', 'เห็นด้วยไหม ตรงไหนที่ยังค้านอยู่', 'ถ้าเชื่อประโยคนี้จริงๆ วันนี้จะทำอะไรต่างไป', 'อยากส่งประโยคนี้ให้ใคร เพราะอะไร', 'เคยมีช่วงไหนที่อยากได้ยินประโยคนี้', 'ถ้าแก้ประโยคนี้ให้เป็นของตัวเอง จะเขียนว่าอะไร'] },
+    { k: 'a', ty: 'q1' }
+  ] },
+  { id: 'theme', ic: 'mail', t: 'ธีมสัปดาห์', free: true, steps: [{ k: 'a', ty: 'q1' }] },
+  { id: 'random', ic: 'mail', t: 'สุ่มคำถาม', free: true, steps: [{ k: 'a', ty: 'q1', shuffle: true }] }
+];
+const GD_CATS = [['heavy', 'ตอนใจหนัก'], ['daily', 'ทำได้ทุกวัน'], ['deep', 'คิดให้ลึก']];
+// ตอนนี้รู้สึกแบบไหน → แนะนำโหมดที่เข้ากัน (br:xxx = จังหวะหายใจ)
+const GD_NOW = [
+  ['แพนิค', ['sos', 'br:sos', 'safe']], ['เครียด', ['calm', 'br:calm', 'stress']], ['กังวล', ['worry', 'reframe', 'br:calm']],
+  ['หัวแน่น', ['dump', 'why5', 'br:even']], ['เศร้า', ['mood', 'letter', 'safe']], ['โกรธ', ['dump', 'br:calm', 'why5']],
+  ['เหนื่อย', ['checkup', 'br:bed', 'boost']], ['สบายใจ', ['grat', 'endday', 'nextyear']], ['อยากขอบคุณ', ['grat', 'letter']]
+];
+// ไอคอนเส้น วาดเอง 24x24
+const GD_IC = {
+  ring: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.7 5.7l3.7 3.7M14.6 14.6l3.7 3.7M18.3 5.7l-3.7 3.7M9.4 14.6l-3.7 3.7"/>',
+  wave: '<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0"/>',
+  home: '<path d="M4 11l8-7 8 7v8a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M10 20v-5a2 2 0 014 0v5"/>',
+  anchor: '<circle cx="12" cy="5.5" r="2.3"/><path d="M12 7.8V20M4.5 13c.5 4 3.5 7 7.5 7s7-3 7.5-7M8.5 11h7"/>',
+  cloud: '<path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117 8.5 4.3 4.3 0 0117 17z"/><path d="M9 20.500h.01M13 20.500h.01"/>',
+  turn: '<path d="M4 12a8 8 0 0113.5-5.800L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 01-13.5 5.800L4 15.500M4 20v-4.500h4.5"/>',
+  gauge: '<path d="M4 17a8.5 8.5 0 1116 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/>',
+  peak: '<path d="M2.5 19.500L9 7l4 7 2.5-4 6 9.500z"/><path d="M9 7V3.500h4l-1.3 1.300L13 6H9"/>',
+  moon: '<path d="M19.5 14.500A8 8 0 119.5 4.500a6.5 6.5 0 0010 10z"/>',
+  face: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.500c1.8 2 5.2 2 7 0M9 9.500h.01M15 9.500h.01"/>',
+  heart: '<path d="M12 20S4 15 4 9.300A4.3 4.3 0 0112 7a4.3 4.3 0 018 2.300C20 15 12 20 12 20z"/>',
+  dusk: '<path d="M2.5 17.500h19M6 21h12M6.5 17.500a5.5 5.5 0 0111 0M12 4v4M4.8 10l1.8 1.300M19.2 10l-1.8 1.3"/>',
+  spark: '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+  bars: '<path d="M4 20v-6M9.3 20V9M14.7 20v-8M20 20V5"/>',
+  steps: '<path d="M3.5 5h5v4.500h5V14h5v5.500h2"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+  past: '<path d="M4 5v4.500h4.500M4.5 9.500A8.5 8.5 0 1112 20.5"/><path d="M12 8v4.500l3 2"/>',
+  future: '<path d="M20 5v4.500h-4.500M19.5 9.500A8.5 8.5 0 1012 20.5"/><path d="M12 8v4.500l-3 2"/>',
+  wind: '<path d="M3 9h11a2.8 2.8 0 10-2.8-2.800M3 13h15.500a2.7 2.7 0 11-2.7 2.700M3 17h7a2 2 0 11-2 2"/>'
+};
+function gdIcon(n) { return '<svg class="gx-ic" viewBox="0 0 24 24" aria-hidden="true">' + (GD_IC[n] || '') + '</svg>'; }
+
+let gd = null, gdNow = -1, gdThemeI = null, extraView = 'new', gdTimer = null, gdAuto = null;
+function gdTpl(id) { return GUIDES.find(function (g) { return g.id === id; }); }
+function gdLocked(t) { return !t.free && !isPlus(); }
+function gdLine() { return GD_LINES[dayIndex(todayKey()) % GD_LINES.length]; }
+function gdTheme() {
+  const sun = dayIndex(periodOf('week', new Date()));
+  return { t: GD_THEMES[Math.floor(sun / 7) % GD_THEMES.length], day: dayIndex(todayKey()) - sun };
+}
+
+// ── ร่าง: เก็บแยกรายครั้ง กันหายถ้าปิดกลางทาง ──
+function gdDrafts() {
+  try { const a = JSON.parse(localStorage.getItem(K_GDRAFT) || '[]'); return Array.isArray(a) ? a.filter(function (d) { return d && d.id && gdTpl(d.t) && d.ans; }) : []; }
+  catch (err) { return []; }
+}
+function gdSaveDrafts(a) { try { localStorage.setItem(K_GDRAFT, JSON.stringify(a)); return true; } catch (err) { warnDraftFailed(); return false; } }
+// มีของที่ผู้ใช้เขียนหรือเลือกเองจริงไหม (แค่กดระดับความแรงเฉยๆ ไม่นับ จะได้ไม่มีร่างเปล่าค้าง)
+function gdHasWork(t, ans) {
+  return gdTpl(t).steps.some(function (st) {
+    const v = ans[st.k];
+    if (v == null) return false;
+    if (typeof v === 'string') return st.ty !== 'sospick' && !!v.trim();
+    if (Array.isArray(v)) return v.some(function (x) { return String(x || '').trim(); });
+    if (typeof v === 'object') return !!v.s || !!(v.t && v.t.trim());
+    return false;
+  });
+}
+function gdKeep() {
+  clearTimeout(gdTimer);
+  if (!gd || gd.view === 'done' || isReadOnly()) return;
+  const all = gdDrafts(), i = all.findIndex(function (d) { return d.id === gd.id; });
+  if (!gdHasWork(gd.t, gd.ans)) { if (i !== -1) { all.splice(i, 1); gdSaveDrafts(all); } return; }
+  const d = { id: gd.id, t: gd.t, i: gd.i, ans: gd.ans, priv: gd.priv, savedAt: Date.now() };
+  if (i === -1) all.push(d); else all[i] = d;
+  gdSaveDrafts(all);
+}
+function gdDropDraft(id) { gdSaveDrafts(gdDrafts().filter(function (d) { return d.id !== id; })); }
+function discardGuidedDraft(id) {
+  if (!window.confirm('ทิ้งที่เขียนค้างไว้?\nทิ้งแล้วกู้คืนไม่ได้')) return;
+  gdDropDraft(id); renderHub();
+}
+
+// ── หน้าแรกของแท็บเสริม ──
+function renderExtraTab() {
+  const ro = isReadOnly(), v = ro ? 'list' : extraView;
+  document.getElementById('extra-switch').classList.toggle('hidden', ro);
+  document.getElementById('extra-hub').classList.toggle('hidden', v !== 'new');
+  document.getElementById('extra-list-pane').classList.toggle('hidden', v !== 'list');
+  document.getElementById('extra-m-new').classList.toggle('active', v === 'new');
+  document.getElementById('extra-m-list').classList.toggle('active', v === 'list');
+  document.getElementById('extra-m-list').textContent = 'ที่เขียนไว้ (' + loadExtraNotes().length + ')';
+  if (v === 'new') renderHub(); else renderExtraNotes();
+}
+function setExtraView(v) { extraView = v === 'list' ? 'list' : 'new'; renderExtraTab(); window.scrollTo(0, 0); }
+function gdCard(ref) {
+  if (ref.indexOf('br:') === 0) {
+    const p = brPat(ref.slice(3));
+    return '<button type="button" class="gx-card" onclick="openBreathSheet(\'' + p.id + '\')">' + gdIcon('wind') + '<b>' + esc(p.t) + '</b><small>หายใจ ' + brNums(brCfg(p.id).s) + '</small>' + (brLocked(p) ? '<i class="gx-plus">Plus</i>' : '') + '</button>';
+  }
+  const g = gdTpl(ref);
+  return '<button type="button" class="gx-card" onclick="openGuided(\'' + g.id + '\')">' + gdIcon(g.ic) + '<b>' + esc(g.t) + '</b><small>' + esc(g.d) + '</small>' + (gdLocked(g) ? '<i class="gx-plus">Plus</i>' : '') + '</button>';
+}
+function renderHub() {
+  const el = document.getElementById('extra-hub');
+  if (!el) return;
+  const th = gdTheme();
+  if (gdThemeI == null) gdThemeI = th.day;
+  const drafts = gdDrafts().slice().reverse();
+  let h = '<button type="button" class="gx-sos" onclick="openGuided(\'sos\')">' + gdIcon('ring') + '<span><b>ตอนนี้ไม่ไหว</b><small>แตะตามไปทีละหน้า แทบไม่ต้องพิมพ์</small></span></button>';
+  if (drafts.length) {
+    h += '<div class="card"><span class="lbl">เขียนค้างไว้</span>' + drafts.map(function (d) {
+      const id = cleanId(d.id);
+      return '<div class="gx-draft"><span>' + esc(gdTpl(d.t).t) + '<small>' + fmtShort(localKey(new Date(d.savedAt || Date.now()))) + '</small></span>' +
+        '<button type="button" class="btn-small accent" onclick="resumeGuided(\'' + id + '\')">เขียนต่อ</button><button type="button" class="btn-small" onclick="discardGuidedDraft(\'' + id + '\')">ทิ้ง</button></div>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="gx-two"><button type="button" class="gx-card" onclick="addExtraNoteClicked()"><b>เขียนอะไรก็ได้</b><small>หน้าว่างแบบเดิม</small></button>' +
+    '<button type="button" class="gx-card" onclick="openRandomQ()"><b>สุ่มคำถามให้</b><small>ไม่รู้จะเริ่มตรงไหน</small></button></div>';
+  h += '<div class="card"><span class="lbl">ตอนนี้รู้สึกแบบไหน</span><div class="gx-chips">' + GD_NOW.map(function (n, i) {
+    return '<button type="button" class="chip' + (i === gdNow ? ' chip-active' : '') + '" aria-pressed="' + (i === gdNow) + '" onclick="pickNow(' + i + ')">' + esc(n[0]) + '</button>';
+  }).join('') + '</div>' + (gdNow >= 0 ? '<p class="settings-note" style="margin:8px 0 10px">ลองอันนี้</p><div class="gx-grid">' + GD_NOW[gdNow][1].map(gdCard).join('') + '</div>' : '') + '</div>';
+  h += '<div class="card"><span class="lbl">ประโยคชวนคิดวันนี้</span><p class="gx-line">' + esc(gdLine()) + '</p><button type="button" class="btn-small accent" onclick="openLine()">เขียนถึงประโยคนี้</button></div>';
+  h += '<div class="card"><span class="lbl">ธีมสัปดาห์นี้ · ' + esc(th.t[0]) + '</span><p class="gx-line">' + esc(th.t[1][gdThemeI]) + '</p><div class="gx-theme">' +
+    '<button type="button" class="btn-small accent" onclick="openTheme()">เขียนข้อนี้</button><span><button type="button" class="date-nav" aria-label="ข้อก่อน" onclick="stepTheme(-1)">‹</button><i>' + (gdThemeI + 1) + ' / 7</i>' +
+    '<button type="button" class="date-nav" aria-label="ข้อถัดไป" onclick="stepTheme(1)">›</button></span></div></div>';
+  GD_CATS.forEach(function (c) {
+    h += '<h2 class="gx-sec">' + c[1] + '</h2><div class="gx-grid">' + GUIDES.filter(function (g) { return g.cat === c[0] && g.id !== 'sos'; }).map(function (g) { return gdCard(g.id); }).join('') + '</div>';
+  });
+  h += '<h2 class="gx-sec">หายใจ</h2><div class="gx-grid">' + BR_PATS.map(function (p) { return gdCard('br:' + p.id); }).join('') + '</div>' + helpCardHtml();
+  el.innerHTML = h;
+}
+function pickNow(i) { gdNow = gdNow === i ? -1 : i; renderHub(); }
+function stepTheme(d) { gdThemeI = (gdThemeI + d + 7) % 7; renderHub(); }
+function openTheme() { const th = gdTheme().t; openGuided('theme', { _q: th[1][gdThemeI], _t: 'ธีม: ' + th[0] }); }
+function openLine() { openGuided('line', { _line: gdLine() }); }
+function openRandomQ() { openGuided('random', { _q: PROMPTS[Math.floor(Math.random() * PROMPTS.length)] }); }
+
+// ── เปิด / ปิด / เดินหน้า ──
+function openGuided(id, preset) {
+  const t = gdTpl(id);
+  if (!t) return;
+  if (gdLocked(t)) { openPlusSheet(); return; }
+  // เคยเขียนโหมดนี้ค้างไว้ → เปิดต่อเลย ยกเว้น SOS ที่ต้องเริ่มใหม่ทุกครั้ง (ของเก่ายังอยู่ใน "เขียนค้างไว้")
+  if (!preset && id !== 'sos') { const d = gdDrafts().find(function (x) { return x.t === id; }); if (d) { resumeGuided(d.id); return; } }
+  gd = { id: newId('g'), t: id, i: t.intro ? -1 : 0, ans: Object.assign({}, preset || {}), priv: id === 'sos', view: 'step' };
+  showSheet('guided-sheet'); gdRender();
+}
+function resumeGuided(id) {
+  const d = gdDrafts().find(function (x) { return cleanId(x.id) === id || x.id === id; });
+  if (!d) return;
+  gd = { id: d.id, t: d.t, i: Math.min(Math.max(0, Number(d.i) || 0), gdTpl(d.t).steps.length), ans: d.ans, priv: !!d.priv, view: 'step' };
+  if (gd.i >= gdTpl(d.t).steps.length) gd.view = 'end';
+  showSheet('guided-sheet'); gdRender();
+}
+function closeGuided() {
+  clearTimeout(gdAuto); stopBreath(); gdKeep(); gd = null;
+  hideSheet('guided-sheet');
+  if (!document.getElementById('tab-extra').classList.contains('hidden')) renderExtraTab();
+}
+function gdGo(d) {
+  if (!gd) return;
+  clearTimeout(gdAuto); stopBreath();
+  const n = gdTpl(gd.t).steps.length;
+  if (gd.view === 'help') gd.view = 'step';
+  else if (gd.view === 'helpbr') gd.view = 'help';
+  else if (gd.view === 'end' && d < 0) { gd.view = 'step'; gd.i = n - 1; }
+  else {
+    gd.i += d;
+    if (gd.i >= n) { gd.i = n; gd.view = 'end'; }
+    if (gd.i < (gdTpl(gd.t).intro ? -1 : 0)) gd.i = 0;
+  }
+  gd.g = null;
+  gdKeep(); gdRender();
+}
+function gdStepQ(st) { return typeof st.q === 'function' ? st.q(gd.ans) : (st.q || ''); }
+function gdFilled(st) {
+  const v = gd.ans[st.k];
+  if (['info', 'say', 'ground', 'breath'].indexOf(st.ty) !== -1) return true;
+  if (v == null) return false;
+  if (typeof v === 'string') return !!v.trim();
+  if (Array.isArray(v)) return v.some(function (x) { return String(x || '').trim(); });
+  if (typeof v === 'object') return !!v.s || !!(v.t && v.t.trim());
+  return !!v;
+}
+function gdLabel() {   // ปุ่มบอกตรงๆ ว่าข้ามได้ ถ้ายังไม่ได้ตอบ
+  const b = document.getElementById('gd-next');
+  if (b && gd) b.textContent = gdFilled(gdTpl(gd.t).steps[gd.i]) ? 'ต่อไป' : 'ข้าม';
+}
+function gdTouch() { gdLabel(); clearTimeout(gdTimer); gdTimer = setTimeout(gdKeep, 400); }
+function gdText(k, v) { gd.ans[k] = v; gdTouch(); }
+function gdListSet(k, i, v) { if (!Array.isArray(gd.ans[k])) gd.ans[k] = []; gd.ans[k][i] = v; gdTouch(); }
+function gdAreaText(k, v) { gd.ans[k] = Object.assign({}, gd.ans[k], { t: v }); gdTouch(); }
+function gdOpts(st) { return st.ty === 'feel' ? GD_FEEL_ALL : st.opts; }
+function gdChip(btn, i) {
+  const st = gdTpl(gd.t).steps[gd.i], o = gdOpts(st)[i], a = Array.isArray(gd.ans[st.k]) ? gd.ans[st.k] : [];
+  const at = a.indexOf(o);
+  if (at === -1) a.push(o); else a.splice(at, 1);
+  gd.ans[st.k] = a;
+  btn.classList.toggle('chip-active', at === -1); btn.setAttribute('aria-pressed', at === -1);
+  gdTouch();
+}
+function gdScale(v) {
+  const st = gdTpl(gd.t).steps[gd.i];
+  if (st.ty === 'area') gd.ans[st.k] = Object.assign({}, gd.ans[st.k], { s: v }); else gd.ans[st.k] = v;
+  document.querySelectorAll('#guided-body .sc-opt').forEach(function (b, i) { b.classList.toggle('on', i === v - 1); b.setAttribute('aria-pressed', i === v - 1); });
+  gdTouch();
+  if (st.auto) { clearTimeout(gdAuto); gdAuto = setTimeout(function () { gdGo(1); }, 260); }
+}
+function gdSosPick(k) {
+  if (k === 'unsafe') { gd.view = 'help'; gdRender(); return; }   // ทางนี้ไม่บันทึกอะไรเลย
+  gd.ans.kind = k; gdGo(1);
+}
+function gdPickQ(i) { gd.ans._q = i < 0 ? '' : gdTpl(gd.t).steps[gd.i].opts[i]; gdGo(1); }
+function gdShuffle() { let q = gd.ans._q; while (q === gd.ans._q) q = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; gd.ans._q = q; gdRender(); }
+function gdTap() {
+  const g = gd.g, row = GD_GROUND[g.s];
+  g.n++;
+  if (g.n >= row[0]) { g.s++; g.n = 0; }
+  if (g.s >= GD_GROUND.length) { gdGo(1); return; }
+  gdDrawGround();
+}
+function gdDrawGround() {
+  const g = gd.g, row = GD_GROUND[g.s];
+  let dots = '';
+  for (let i = 0; i < row[0]; i++) dots += '<i class="' + (i < g.n ? 'on' : '') + '"></i>';
+  document.getElementById('gd-ground').innerHTML = '<div class="gx-big">' + row[0] + '</div><p class="gx-gt">' + row[1] + '</p><p class="gx-p">' + row[2] + '</p><div class="gx-dots">' + dots + '</div>' +
+    '<button type="button" class="btn-primary" onclick="gdTap()">เจอแล้ว</button>';
+}
+function gdCallHtml() {
+  return '<a class="gx-call" href="tel:1323"><b>โทร 1323</b><small>สายด่วนสุขภาพจิต ฟรี 24 ชั่วโมง</small></a>' +
+    '<a class="gx-call" href="tel:1669"><b>โทร 1669</b><small>ถ้าอันตรายตอนนี้ หรือเจ็บป่วยฉุกเฉิน</small></a>';
+}
+function gdScaleHtml(labs, val) {
+  return '<div class="sc-row">' + labs.map(function (l, i) {
+    return '<button type="button" class="sc-opt' + (val === i + 1 ? ' on' : '') + '" aria-pressed="' + (val === i + 1) + '" aria-label="' + (i + 1) + ' ' + esc(l) + '" onclick="gdScale(' + (i + 1) + ')"><span class="sc-dot"><i style="height:' + ((i + 1) * 20) + '%"></i></span><span class="sc-lab">' + esc(l) + '</span></button>';
+  }).join('') + '</div>';
+}
+
+// ── วาดหน้าปัจจุบัน ──
+function gdRender() {
+  const t = gdTpl(gd.t), steps = t.steps, body = document.getElementById('guided-body');
+  document.getElementById('guided-title').textContent = gd.ans._t || t.t;
+  document.getElementById('guided-bar').style.width = (gd.view === 'done' ? 100 : Math.round((gd.i + 1) / (steps.length + 1) * 100)) + '%';
+  const back = document.getElementById('guided-back');
+  back.style.visibility = (gd.view === 'done' || (gd.view === 'step' && gd.i <= (t.intro ? -1 : 0))) ? 'hidden' : 'visible';
+  const a = gd.ans, next = function (l) { return '<button type="button" class="btn-primary" id="gd-next" onclick="gdGo(1)">' + l + '</button>'; };
+  const head = function (q, hint) { return '<h2 class="gx-h" tabindex="-1">' + esc(q) + '</h2>' + (hint ? '<p class="gx-p">' + esc(hint) + '</p>' : ''); };
+  let h = '', focus = null, after = null;
+
+  if (gd.view === 'help') {
+    h = head('อย่าอยู่คนเดียวตอนนี้') + '<p class="gx-p">บอกใครสักคนตอนนี้เลยว่ากำลังรู้สึกแบบนี้ โทรก็ได้ ทักไปก็ได้ ขอให้เขามาอยู่ด้วยหรืออยู่ในสายไว้</p>' + gdCallHtml() +
+      '<p class="gx-p">ถ้าทำได้ ย้ายไปอยู่ที่ที่มีคนอื่น และอยู่ห่างจากอะไรก็ตามที่อาจทำให้ตัวเองอันตราย</p>' +
+      '<button type="button" class="btn-secondary" onclick="gd.view=\'helpbr\';gdRender()">หายใจไปด้วยกันระหว่างรอ</button>';
+  } else if (gd.view === 'helpbr') {
+    h = head('หายใจไปด้วยกัน') + '<div id="gd-breath"></div>' + gdCallHtml();
+    after = function () { const bk = function () { gd.view = 'help'; gdRender(); }; brMount(document.getElementById('gd-breath'), { s: [3, 0, 5, 0], m: 2, stop: 'กลับ', onStop: bk, onDone: bk }); };
+  } else if (gd.view === 'end') { h = gdEndHtml(); }
+  else if (gd.view === 'done') {
+    h = '<div class="gx-center">' + head('เก็บไว้ให้แล้ว') + '<p class="gx-p">อยู่ในแท็บเสริม ตรง "ที่เขียนไว้" กลับมาอ่านหรือแก้ได้ทุกเมื่อ</p></div>' +
+      '<button type="button" class="btn-primary" onclick="closeGuided()">เสร็จ</button>' +
+      '<button type="button" class="btn-secondary" onclick="gdShowSaved()">ดูที่เขียนไว้</button>' + (gd.t === 'sos' ? helpCardHtml() : '');
+  } else if (gd.i === -1) {
+    h = '<div class="gx-intro">' + gdIcon(t.ic) + head(t.t) + t.intro.map(function (p) { return '<p class="gx-p">' + esc(p) + '</p>'; }).join('') + '<p class="settings-note">ประมาณ ' + t.min + ' นาที</p></div>' + next('เริ่ม');
+  } else {
+    const st = steps[gd.i], v = a[st.k];
+    if (st.ty === 'sospick') {
+      h = head(st.q) + '<div class="gx-list">' + Object.keys(SOS_KINDS).map(function (k) { return '<button type="button" onclick="gdSosPick(\'' + k + '\')">' + esc(SOS_KINDS[k].t) + '</button>'; }).join('') +
+        '<button type="button" class="gx-unsafe" onclick="gdSosPick(\'unsafe\')">รู้สึกไม่ปลอดภัยกับตัวเอง</button></div>' +
+        '<p class="br-note">เจ็บแน่นหน้าอก หายใจลำบากมาก หรือไม่แน่ใจว่าเป็นอะไร โทร <a href="tel:1669">1669</a> ได้เลย ไม่ต้องรอให้แน่ใจ</p>';
+    } else if (st.ty === 'say') {
+      h = '<h2 class="gx-h" tabindex="-1">อยู่ตรงนี้ก่อน</h2>' + (SOS_KINDS[a.kind] || SOS_KINDS.stress).say.map(function (p) { return '<p class="gx-p gx-lg">' + esc(p) + '</p>'; }).join('') + next('ต่อไป');
+    } else if (st.ty === 'info') {
+      h = head(st.q) + st.p.map(function (p) { return '<p class="gx-p gx-lg">' + esc(p) + '</p>'; }).join('') + next('ต่อไป');
+    } else if (st.ty === 'breath') {
+      h = head(st.q) + '<div id="gd-breath"></div>';
+      after = function () { brMount(document.getElementById('gd-breath'), { s: st.s, m: st.m, stop: 'ข้าม', onStop: function () { gdGo(1); }, onDone: function () { gdGo(1); } }); };
+    } else if (st.ty === 'ground') {
+      gd.g = gd.g || { s: 0, n: 0 };
+      h = head(st.q, 'มองหาทีละอย่าง เจอแล้วแตะ ไม่ต้องพิมพ์') + '<div id="gd-ground" class="gx-center"></div><button type="button" class="btn-secondary" onclick="gdGo(1)">ข้าม</button>';
+      after = gdDrawGround;
+    } else if (st.ty === 'scale') {
+      h = head(st.q) + gdScaleHtml(st.labs, v) + '<div style="height:26px"></div>' + next('ข้าม');
+    } else if (st.ty === 'area') {
+      h = head(st.q, st.hint) + gdScaleHtml(GD_GOOD, v && v.s) + '<textarea class="gx-ta" id="gd-ta" style="margin-top:20px" placeholder="เขียนเพิ่ม (ไม่บังคับ)" oninput="autoGrow(this);gdAreaText(\'' + st.k + '\',this.value)">' + esc(v && v.t) + '</textarea>' + next('ข้าม');
+    } else if (st.ty === 'chips' || st.ty === 'feel') {
+      const on = Array.isArray(v) ? v : [];
+      const chip = function (o, i) { return '<button type="button" class="chip gx-chip' + (on.indexOf(o) !== -1 ? ' chip-active' : '') + '" aria-pressed="' + (on.indexOf(o) !== -1) + '" onclick="gdChip(this,' + i + ')">' + esc(o) + '</button>'; };
+      h = head(st.q, st.hint || 'เลือกได้หลายข้อ');
+      if (st.helpIf && a[st.helpIf] >= 4) h += '<div class="card help-card"><p>ยังแรงอยู่ ไม่เป็นไร ถ้าอยากมีคนอยู่ด้วยตอนนี้ โทรได้เลย</p>' + gdCallHtml() + '</div>';
+      if (st.ty === 'feel') { let n = 0; h += GD_FEELS.map(function (g) { return '<p class="gx-fg">' + g[0] + '</p><div class="gx-chips">' + g[1].map(function (o) { return chip(o, n++); }).join('') + '</div>'; }).join(''); }
+      else h += '<div class="gx-chips">' + st.opts.map(chip).join('') + '</div>';
+      h += '<div style="height:14px"></div>' + next('ข้าม');
+    } else if (st.ty === 'list') {
+      h = head(st.q, st.hint);
+      for (let i = 0; i < st.n; i++) h += '<div class="gx-li"><span>' + (i + 1) + '</span><input type="text" class="search-box" aria-label="ข้อ ' + (i + 1) + '" value="' + esc(v && v[i]) + '" oninput="gdListSet(\'' + st.k + '\',' + i + ',this.value)"></div>';
+      h += next('ข้าม');
+    } else if (st.ty === 'pickq') {
+      h = '<p class="gx-line">' + esc(a._line) + '</p>' + head(st.q) + '<div class="gx-list">' + st.opts.map(function (o, i) { return '<button type="button" onclick="gdPickQ(' + i + ')">' + esc(o) + '</button>'; }).join('') +
+        '<button type="button" onclick="gdPickQ(-1)">หน้าว่าง เขียนอะไรก็ได้</button></div>';
+    } else {   // text และ q1
+      const q = st.ty === 'q1' ? (a._q || 'เขียนอะไรก็ได้') : gdStepQ(st);
+      let prev = '';
+      if (st.ty === 'q1' && a._line) prev = a._line;
+      if (st.prev) for (let j = gd.i - 1; j >= 0 && !prev; j--) prev = String(a[steps[j].k] || '').trim();
+      h = (prev ? '<blockquote class="gx-prev">' + esc(snippet(prev, 160)) + '</blockquote>' : '') + head(q, st.hint) +
+        '<textarea class="gx-ta" id="gd-ta" style="min-height:' + (st.short ? 56 : (st.big ? 220 : 130)) + 'px" placeholder="เขียนตรงนี้" oninput="autoGrow(this);gdText(\'' + st.k + '\',this.value)">' + esc(v) + '</textarea>' + next('ข้าม') +
+        (st.shuffle ? '<button type="button" class="btn-secondary" onclick="gdShuffle()">เปลี่ยนคำถาม</button>' : '');
+      if (!st.noFocus) focus = 'gd-ta';
+    }
+  }
+  body.innerHTML = h;
+  document.getElementById('guided-sheet').scrollTop = 0;
+  if (gd.view === 'step' && gd.i >= 0 && ['info', 'say'].indexOf(steps[gd.i].ty) === -1) gdLabel();
+  const ta = document.getElementById('gd-ta');
+  if (ta && ta.value) autoGrow(ta);
+  const f = focus ? document.getElementById(focus) : body.querySelector('.gx-h');
+  if (f) { try { f.focus({ preventScroll: true }); if (focus) f.setSelectionRange(f.value.length, f.value.length); } catch (err) {} }
+  if (after) after();
+}
+
+// ── แปลงคำตอบเป็นข้อความธรรมดา ──
+function gdCompose() {
+  const a = gd.ans, out = [];
+  let short = [];
+  const flush = function () { if (short.length) out.push(short.join('\n')); short = []; };
+  if (a._line) out.push('"' + a._line + '"');
+  gdTpl(gd.t).steps.forEach(function (st) {
+    if (!st.k || !gdFilled(st)) return;
+    const v = a[st.k], q = st.lab || (st.ty === 'q1' ? a._q : gdStepQ(st));
+    if (st.ty === 'sospick') short.push('ตอนนั้น: ' + (SOS_KINDS[v] || {}).t);
+    else if (st.ty === 'scale') short.push(q + ': ' + v + '/5 (' + st.labs[v - 1] + ')');
+    else if (st.ty === 'chips' || st.ty === 'feel') short.push(q + ': ' + v.join(', '));
+    else if (st.ty === 'area') short.push(q + (v.s ? ': ' + v.s + '/5 (' + GD_GOOD[v.s - 1] + ')' : ':') + (v.t && v.t.trim() ? '\n' + v.t.trim() : ''));
+    else {
+      flush();
+      const txt = Array.isArray(v) ? v.filter(function (x) { return String(x || '').trim(); }).map(function (x) { return '• ' + x.trim(); }).join('\n') : v.trim();
+      out.push((q ? q + '\n' : '') + txt);
+    }
+  });
+  flush();
+  return out.join('\n\n');
+}
+function gdScores() {
+  const s = {};
+  gdTpl(gd.t).steps.forEach(function (st) { const v = gd.ans[st.k]; if (st.ty === 'area' && v && v.s) s[st.k] = v.s; if (st.ty === 'scale' && v) s[st.k] = v; });
+  return s;
+}
+function gdEndHtml() {
+  const text = gdCompose(), ro = isReadOnly();
+  if (!text.trim() || ro) return '<div class="gx-center"><h2 class="gx-h" tabindex="-1">' + (ro ? 'จบแล้ว' : 'ไม่ได้เขียนอะไรไว้') + '</h2><p class="gx-p">' + (ro ? 'เครื่องนี้ตั้งเป็นอ่านอย่างเดียว เลยไม่ได้บันทึก' : 'ไม่เป็นไรเลย แค่แวะมาก็ได้') + '</p></div><button type="button" class="btn-primary" onclick="closeGuided()">เสร็จ</button>';
+  let h = '<h2 class="gx-h" tabindex="-1">จะเก็บไว้ไหม</h2>';
+  if (gd.t === 'checkup') {
+    const now = gdScores(), last = loadExtraNotes().filter(function (n) { return n.guide && n.guide.t === 'checkup' && n.guide.scores; }).pop();
+    h += '<div class="card">' + gdTpl('checkup').steps.map(function (st) {
+      const v = now[st.k], o = last && Number(last.guide.scores[st.k]);
+      return '<div class="gx-sc"><span>' + st.q + '</span><div><i style="width:' + ((v || 0) * 20) + '%"></i>' + (o ? '<u style="left:' + (Math.min(5, Math.max(1, o)) * 20) + '%"></u>' : '') + '</div><b>' + (v || '–') + '</b></div>';
+    }).join('') + (last ? '<p class="settings-note" style="margin:10px 0 0">ขีดตั้งคือครั้งก่อน (' + fmtShortY(localKey(new Date(last.addedAt))) + ')</p>' : '') + '</div>';
+  }
+  return h + '<div class="card gx-preview">' + esc(text) + '</div>' +
+    '<label class="settings-row" style="align-items:center;margin:0 4px 14px;cursor:pointer"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0" onchange="gd.priv=this.checked;gdKeep()"' + (gd.priv ? ' checked' : '') + '><span style="font-size:14px;color:var(--muted);flex:1;min-width:0">🔒 ส่วนตัว ไม่ไปกับ "export แบบแชร์ได้"</span></label>' +
+    '<button type="button" class="btn-primary" onclick="saveGuided()">บันทึก</button>' +
+    '<button type="button" class="btn-secondary" onclick="dropGuided()">ทิ้งไป ไม่เก็บ</button>';
+}
+function saveGuided() {
+  if (!gd || isReadOnly()) return;
+  const list = loadExtraNotes();
+  list.push({ id: newId('n'), label: gd.ans._t || gdTpl(gd.t).t, text: gdCompose(), private: !!gd.priv, addedAt: new Date().toISOString(), guide: { t: gd.t, scores: gdScores() } });
+  if (!saveExtraNotesArr(list)) return;   // เซฟไม่ผ่าน = ร่างยังอยู่ ไม่ล้าง
+  gdDropDraft(gd.id);
+  gd.view = 'done'; gdRender();
+}
+function gdShowSaved() {
+  extraView = 'list'; closeGuided(); switchTab('extra');
+  const row = document.getElementById('tabs-row'), b = row.querySelector('[data-tab="extra"]');
+  row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;   // เปิดมาจากแท็บอื่น ให้เห็นว่าตอนนี้อยู่แท็บไหน
+}
+function dropGuided() {
+  if (!window.confirm('ทิ้งที่เขียนครั้งนี้?\nทิ้งแล้วกู้คืนไม่ได้')) return;
+  gdDropDraft(gd.id); gd.ans = {}; closeGuided();
 }
 
 // ═══ สรุปในเครื่อง (ไม่ใช้ AI) ═══
@@ -4590,10 +5396,15 @@ function renderLocalSummary() {
   }
   const dayLine = function (d) {
     const w = ownWords(d);
-    return '<li><b>' + fmtShort(d.date) + '</b> · อารมณ์ ' + d.entry.mood + '/5' + (w ? ' — <span class="ls-q">"' + esc(snippet(w, 70)) + '"</span>' : '') + '</li>';
+    // แตะแล้วไปแท็บย้อนหลัง กางบันทึกของวันนั้นให้อ่านทั้งวัน
+    return '<li class="ls-day" role="button" tabindex="0" onclick="openHistoryAtDate(\'' + d.date + '\')"' +
+      ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openHistoryAtDate(\'' + d.date + '\')}">' +
+      '<b>' + fmtShort(d.date) + '</b> · อารมณ์ ' + d.entry.mood + '/5' + (w ? ' — <span class="ls-q">"' + esc(snippet(w, 70)) + '"</span>' : '') +
+      ' <span class="ls-go">อ่านทั้งวัน ›</span></li>';
   };
   if (r.best.length) h += '<p class="ls-h">วันที่อารมณ์ดีที่สุด</p><ul class="ls-list">' + r.best.map(dayLine).join('') + '</ul>';
   if (r.worst.length) h += '<p class="ls-h">วันที่หนักที่สุด</p><ul class="ls-list">' + r.worst.map(dayLine).join('') + '</ul>';
+  if (r.best.length || r.worst.length) h += '<p class="settings-note" style="margin:4px 0 0">แตะวันไหนก็ได้ เพื่อเปิดอ่านบันทึกของวันนั้นทั้งวัน</p>';
   if (r.sleepAvg) h += '<p class="ls-h">การนอน</p><ul class="ls-list"><li>นอนเฉลี่ย <b>' + fmt1(r.sleepAvg.avg) + ' ชม.</b> (' + r.sleepAvg.n + ' คืนที่ใส่เวลา) · ไม่ถึง 6 ชม. <b>' + r.sleepAvg.short + '</b> คืน</li></ul>';
   if (r.links.length) {
     h += '<p class="ls-h">เทียบตัวเลข</p><ul class="ls-list">' + r.links.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
@@ -5830,9 +6641,9 @@ setInterval(saveDraft, 2000);
 // กันบันทึกหายตอนสลับแอป/ปิดแอปกลางคัน — visibilitychange เชื่อถือได้กว่า beforeunload บนมือถือมาก
 // ครอบทั้งฟอร์มหลัก (บันทึกประจำวัน) และบันทึกเสริม จุดเดียวกันเป๊ะ
 document.addEventListener('visibilitychange', function () {
-  if (document.hidden) { saveDraft(); saveExtraNoteDraft(); }
+  if (document.hidden) { saveDraft(); saveExtraNoteDraft(); gdKeep(); }
 });
-window.addEventListener('beforeunload', function () { saveDraft(); saveExtraNoteDraft(); });
+window.addEventListener('beforeunload', function () { saveDraft(); saveExtraNoteDraft(); gdKeep(); });
 </script>
 </body>
 </html>
