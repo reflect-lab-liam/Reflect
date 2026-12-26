@@ -415,6 +415,13 @@
     .gx-sos.slim b { font-size: 15px; }
     .gx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .gx-chips .chip { margin: 0; min-height: 40px; padding: 8px 15px; font-size: 14px; }
+    .gx-nowg .gx-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    .gx-own { border-style: dashed; } .gx-ownr { display: flex; gap: 8px; align-items: center; margin-top: 12px; } .gx-ownr .search-box { flex: 1; min-width: 0; margin: 0; font-size: 16px; } .gx-ownr .btn-small { min-height: 44px; } .gx-ownr.hidden { display: none; }
+    .gx-more { width: 100%; margin-top: 12px; min-height: 44px; }
+    .gx-bank { width: 100%; margin-bottom: 14px; }
+    .gx-qs button { font-size: 15px; line-height: 1.65; }
+    .card .gx-qs button { background: var(--bg); }
+    .gx-qf { display: flex; justify-content: space-between; margin-top: 6px; } .gx-qf .gx-link { min-height: 44px; font-size: 14px; }
     .gx-fg { font-size: 13px; color: var(--muted); margin: 14px 0 8px; }
     .gx-line { font-size: 18px; line-height: 1.6; margin-bottom: 14px; text-wrap: balance; }
     .gx-theme { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -1804,8 +1811,8 @@ const DRAFT_MAX_AGE_DAYS = 30;
 const K_PREFS   = 'reflect_prefs';
 const EXPORT_VERSION = 5;   // v5 (v9.39): เพิ่มช่อง goals — แอปเก่าเปิดไฟล์นี้จะเตือนว่าข้อมูลบางส่วนอาจหาย ซึ่งตรงความจริง
 
-const APP_VERSION = '9.64';
-const BUILD_DATE = '25 ธ.ค. 69';
+const APP_VERSION = '9.67';
+const BUILD_DATE = '26 ธ.ค. 69';
 
 // ┌──────────────────────────────────────────────────────────┐
 // │  ใส่ลิงก์ Google Form ของคุณตรงนี้ (แก้ที่เดียวจบ)         │
@@ -6053,6 +6060,43 @@ const GD_THEMES = [
   ['วางลงบ้าง', ['ตอนนี้แบกเรื่องอะไรที่ไม่ใช่ของเราอยู่ไหม', 'มีความคาดหวังไหนที่เหนื่อยกับมันมานาน', 'ถ้าต้องตัดออกหนึ่งอย่างจากตารางสัปดาห์นี้ จะตัดอะไร', 'มีเรื่องไหนที่อยากให้อภัยตัวเอง', 'ของชิ้นไหนที่เก็บไว้เพราะเสียดาย ไม่ใช่เพราะใช้', 'อะไรที่ควบคุมไม่ได้ แต่ยังพยายามอยู่', 'พอวางลงแล้ว มือจะว่างไปทำอะไร']]
 ];
 
+// ── v9.65: รู้แล้วว่ารู้สึกอะไร → ถามต่อเรื่องนั้นเลย ไม่ให้เลือกอารมณ์ซ้ำ ──
+// q1/labs = แค่ไหน · kq/kinds = แบบไหน · why = เพราะอะไร · need = อยากทำอะไรต่อ
+const NOW_KINDS = {
+  stress: { n: 'เครียด', q1: 'เครียดแค่ไหน', labs: ['นิดๆ', 'พอไหว', 'กลางๆ', 'เครียดมาก', 'ท่วมมาก'], kq: 'เครียดแบบไหน', kinds: ['งานเยอะจนไม่รู้จะเริ่มตรงไหน', 'เวลาไม่พอ', 'ถูกคาดหวัง', 'กดดันตัวเอง', 'ต้องตัดสินใจ', 'หลายเรื่องพร้อมกัน', 'บอกไม่ถูก'],
+    why: ['เรียนหรือสอบ', 'งานที่ค้าง', 'ครอบครัว', 'เพื่อน', 'ความรัก', 'เงิน', 'สุขภาพ', 'นอนไม่พอ', 'ไม่รู้เหมือนกัน'], need: ['พักสักครู่', 'ทำทีละอย่าง', 'ขอให้คนช่วย', 'เลื่อนบางเรื่องออกไป', 'เดินเล่น', 'นอน'] },
+  worry: { n: 'กังวล', q1: 'กังวลแค่ไหน', labs: ['นิดๆ', 'พอไหว', 'กลางๆ', 'กังวลมาก', 'หยุดคิดไม่ได้'], kq: 'กังวลแบบไหน', kinds: ['กลัวทำได้ไม่ดี', 'กลัวคนอื่นคิดยังไง', 'กลัวเรื่องที่ยังไม่เกิด', 'รอผลอะไรอยู่', 'เป็นห่วงใครบางคน', 'คิดวนเรื่องเดิม', 'บอกไม่ถูก'],
+    why: ['เรียนหรือสอบ', 'อนาคต', 'ครอบครัว', 'เพื่อน', 'ความรัก', 'เงิน', 'สุขภาพ', 'เรื่องที่พูดหรือทำไปแล้ว', 'ไม่รู้เหมือนกัน'], need: ['หายใจช้าๆ', 'จดไว้แล้วค่อยกลับมาดู', 'ถามคนที่รู้', 'คุยกับใครสักคน', 'ทำอย่างอื่นก่อน', 'นอน'] },
+  sad: { n: 'เศร้า', q1: 'เศร้าแค่ไหน', labs: ['นิดๆ', 'หน่วงๆ', 'กลางๆ', 'เศร้ามาก', 'ท่วมมาก'], kq: 'เศร้าแบบไหน', kinds: ['คิดถึงใครบางคน', 'เหงา', 'ผิดหวัง', 'น้อยใจ', 'รู้สึกผิด', 'เสียบางอย่างไป', 'อยากร้องไห้', 'ว่างเปล่า', 'บอกไม่ถูก'],
+    why: ['ครอบครัว', 'เพื่อน', 'ความรัก', 'คนที่ไม่ได้อยู่ด้วยกันแล้ว', 'เรียนหรือสอบ', 'เรื่องที่ผ่านไปแล้ว', 'รู้สึกว่าตัวเองไม่ดีพอ', 'นอนไม่พอ', 'อยู่ดีๆ ก็เศร้า', 'ไม่รู้เหมือนกัน'], need: ['ร้องไห้ออกมา', 'อยู่เงียบๆ', 'ทักหาคนที่ไว้ใจ', 'กอดใครสักคน', 'ฟังเพลง', 'กินอะไรอุ่นๆ', 'นอนพัก'] },
+  anger: { n: 'โกรธ', q1: 'โกรธแค่ไหน', labs: ['ขัดใจ', 'หงุดหงิด', 'กลางๆ', 'โกรธมาก', 'เหมือนจะระเบิด'], kq: 'โกรธแบบไหน', kinds: ['รู้สึกไม่ยุติธรรม', 'ไม่มีใครฟัง', 'ถูกล้ำเส้น', 'ผิดหวังในคนอื่น', 'โกรธตัวเอง', 'สะสมมานาน', 'บอกไม่ถูก'],
+    why: ['ครอบครัว', 'เพื่อน', 'ความรัก', 'งานที่ค้าง', 'คำพูดของใครบางคน', 'ตัวเอง', 'เรื่องที่ควบคุมไม่ได้', 'เหนื่อยหรือหิวอยู่แล้ว', 'ไม่รู้เหมือนกัน'], need: ['ออกไปเดิน', 'รอก่อนค่อยตอบ', 'ระบายใส่หน้ากระดาษ', 'บอกเขาตรงๆ ตอนใจเย็นแล้ว', 'อยู่คนเดียวสักพัก', 'กินหรือนอนก่อน'] },
+  tired: { n: 'เหนื่อย', q1: 'เหนื่อยแค่ไหน', labs: ['นิดๆ', 'พอไหว', 'กลางๆ', 'เหนื่อยมาก', 'หมดแรง'], kq: 'เหนื่อยแบบไหน', kinds: ['เหนื่อยกาย', 'เหนื่อยใจ', 'ง่วง', 'เบื่อ ไม่อยากทำอะไร', 'เหนื่อยกับผู้คน', 'พักแล้วก็ยังไม่หาย', 'บอกไม่ถูก'],
+    why: ['นอนไม่พอ', 'เรียนหรือสอบ', 'งานที่ค้าง', 'เดินทาง', 'ดูแลคนอื่น', 'แบกอะไรไว้คนเดียว', 'ไม่ได้พักมานาน', 'ไม่สบาย', 'ไม่รู้เหมือนกัน'], need: ['นอน', 'พักแบบไม่จับจอ', 'กินข้าว', 'ตัดออกหนึ่งอย่าง', 'ขอให้คนช่วย', 'อาบน้ำ', 'อยู่เฉยๆ'] }
+};
+const nowK = function (a) { return NOW_KINDS[a && a._f] || NOW_KINDS.stress; };
+// ── คลังคำถาม: ใช้ PROMPTS 45 ข้อเดิมกับหมวดเดิม (PROMPT_TAGS) · เลขในนี้คือลำดับข้อ 1-45 ──
+const DEEP_Q = [4, 6, 8, 9, 10, 11, 12, 22, 24, 32, 37, 38, 44, 45];
+const NOW_Q = { 'เครียด': [5, 40, 29, 3, 7, 16], 'กังวล': [29, 3, 38, 40, 16, 5], 'หัวแน่น': [5, 8, 29, 27, 40, 6], 'เศร้า': [38, 7, 40, 42, 41, 31], 'โกรธ': [29, 36, 5, 3, 44, 38], 'เหนื่อย': [39, 40, 5, 7, 31, 21], 'สบายใจ': [26, 33, 10, 34, 22, 17], 'อยากขอบคุณ': [19, 20, 43, 41, 23, 21] };
+// คิดต่ออีกชั้น: ถามหลังตอบข้อแรก เลือกตามหมวดของคำถาม
+const DEEPER = {
+  'อารมณ์ความรู้สึก': 'ความรู้สึกนี้กำลังบอกว่าเราต้องการอะไร',
+  'การเห็นคุณค่าในตัวเอง': 'ถ้าคนที่รักเรามาอ่านข้อนี้ เขาจะพูดว่าอะไร',
+  'การรับมือกับเรื่องยาก': 'ส่วนไหนอยู่ในมือเรา และส่วนไหนต้องปล่อยไปก่อน',
+  'บทเรียนและการเติบโต': 'ครั้งหน้าอยากจำอะไรจากเรื่องนี้ไว้',
+  'เป้าหมายและทิศทาง': 'เรื่องนี้สำคัญกับเราเพราะอะไร ถ้าไม่มีใครรู้เลย จะยังอยากทำไหม',
+  'ตัวตนและสิ่งที่สำคัญ': 'เราเริ่มคิดแบบนี้มาตั้งแต่เมื่อไหร่ ตอนนี้ยังใช่อยู่ไหม',
+  'ร่างกายและสุขภาพ': 'ถ้าร่างกายพูดได้หนึ่งประโยค จะพูดว่าอะไร',
+  'ความสัมพันธ์': 'มีอะไรที่ยังไม่ได้บอกเขาไหม',
+  'การอยู่กับปัจจุบัน': 'ช่วงเวลานั้นมีอะไร ที่อยากให้มีบ่อยขึ้น'
+};
+// เดาเรื่องจากคำที่เขียน ทำในเครื่องทั้งหมด ไม่ใช่ AI · คนเขียนแก้ได้เสมอ
+const WHY_WORDS = [['เรียนหรือสอบ', /สอบ(?!ถาม)|เรียน|อาจารย์|การบ้าน|เกรด|คะแนน|เลกเชอร์|แล็บ|วอร์ด/], ['งานที่ค้าง', /งานกลุ่ม|ส่งงาน|งานเยอะ|งานค้าง|ทำงาน|เดดไลน์|deadline|หัวหน้า|ลูกค้า/i],
+  ['ครอบครัว', /พ่อ|แม่(?!น|เหล็ก)|ที่บ้าน|ครอบครัว|พี่สาว|พี่ชาย|น้องสาว|น้องชาย/], ['เพื่อน', /เพื่อน|รูมเมท/], ['ความรัก', /แฟน|อกหัก|คนคุย|เลิกกัน|คนที่ชอบ/], ['เงิน', /เงิน|หนี้|ค่าเทอม|ค่าหอ|ค่าเช่า/],
+  ['สุขภาพ', /ป่วย|ปวด|ไม่สบาย(?!ใจ)|เป็นไข้/], ['นอนไม่พอ', /นอนไม่|ไม่ได้นอน|นอนน้อย|นอนดึก|ง่วง/]];
+function guessWhy(t) { t = String(t || '').replace(/ผู้ป่วย/g, ''); return WHY_WORDS.filter(function (w) { return w[1].test(t); }).map(function (w) { return w[0]; }); }
+function qTag(q) { const i = PROMPTS.indexOf(q); return i === -1 ? null : PROMPT_TAGS[i]; }
+
 const GUIDES = [
   // ── ตอนใจหนัก ──
   { id: 'sos', cat: 'heavy', ic: 'ring', t: 'SOS ตอนไม่ไหว', d: 'แตะตามไปทีละหน้า แทบไม่ต้องพิมพ์', min: 4, free: true, steps: [
@@ -6061,7 +6105,7 @@ const GUIDES = [
     { ty: 'say' },
     { ty: 'breath', q: 'หายใจไปด้วยกันหนึ่งนาที', s: [3, 0, 5, 0], m: 1 },
     { ty: 'ground', q: 'กลับมาอยู่ตรงนี้' },
-    { k: 'why', ty: 'chips', q: 'มันมาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', hint: 'เลือกได้หลายข้อ ไม่แน่ใจก็ข้ามได้', opts: GD_WHY },
+    { k: 'why', ty: 'chips', own: true, q: 'มันมาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', hint: 'เลือกได้หลายข้อ ไม่แน่ใจก็ข้ามได้', opts: GD_WHY },
     { k: 'txt', ty: 'text', q: function (a) { return (SOS_KINDS[a.kind] || SOS_KINDS.stress).q; }, hint: 'จะสั้น จะยาว หรือข้ามไปเลยก็ได้', noFocus: true },
     { k: 's2', ty: 'scale', q: 'แล้วตอนนี้ล่ะ แรงแค่ไหน', lab: 'ความแรงหลังจากนั้น', labs: GD_FORCE, auto: true },
     { k: 'next', ty: 'chips', q: 'ต่อจากนี้ อยากทำอะไรให้ตัวเอง', lab: 'จะทำต่อ', opts: ['ดื่มน้ำ', 'เดินไปที่โล่งๆ', 'ทักหาคนที่ไว้ใจ', 'นอนพัก', 'ฟังเพลง', 'กินอะไรสักหน่อย', 'กลับไปทำงานทีละอย่าง'], helpIf: 's2' }
@@ -6125,7 +6169,7 @@ const GUIDES = [
   { id: 'mood', cat: 'daily', ic: 'face', t: 'เช็กอารมณ์ตอนนี้', d: 'รู้สึกอะไร เพราะอะไร ต้องการอะไร', min: 2, free: true, steps: [
     { k: 'a', ty: 'feel', q: 'ตอนนี้รู้สึกอะไรบ้าง', lab: 'รู้สึก' },
     { k: 'b', ty: 'scale', q: 'รู้สึกแรงแค่ไหน', lab: 'ความแรง', labs: GD_FORCE },
-    { k: 'c', ty: 'chips', q: 'มาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', opts: GD_WHY },
+    { k: 'c', ty: 'chips', own: true, q: 'มาจากเรื่องอะไรบ้าง', lab: 'มาจากเรื่อง', opts: GD_WHY },
     { k: 'd', ty: 'text', q: 'อยากเล่าเพิ่มไหม', hint: 'ข้ามได้ถ้าไม่มี' },
     { k: 'e', ty: 'chips', q: 'ตอนนี้ต้องการอะไร', lab: 'ต้องการ', opts: ['พัก', 'คนรับฟัง', 'อยู่เงียบๆ', 'ขยับตัว', 'กินอะไรดีๆ', 'ทำงานให้เสร็จ', 'กำลังใจ', 'ไม่ต้องการอะไร'] }
   ] },
@@ -6188,14 +6232,26 @@ const GUIDES = [
     { k: 'a', ty: 'q1' }
   ] },
   { id: 'theme', ic: 'mail', t: 'ธีมสัปดาห์', steps: [{ k: 'a', ty: 'q1' }] },
-  { id: 'random', ic: 'mail', t: 'สุ่มคำถาม', free: true, steps: [{ k: 'a', ty: 'q1', shuffle: true }] }
+  { id: 'random', ic: 'mail', t: 'สุ่มคำถาม', free: true, steps: [{ k: 'a', ty: 'q1', shuffle: true }] },
+  { id: 'ask', ic: 'mail', t: 'คลังคำถาม', free: true, steps: [{ k: 'a', ty: 'q1' },
+    { k: 'b', ty: 'text', q: function (a) { return DEEPER[qTag(a._q)] || 'มีอะไรอยากเขียนต่ออีกไหม'; }, hint: 'คิดต่ออีกชั้น พอแค่ข้อแรกก็ข้ามได้', prev: true }] },
+  { id: 'vent', ic: 'wave', t: 'ระบาย', free: true, steps: [
+    { k: 'a', ty: 'text', q: function (a) { return a._f === 'anger' ? 'เกิดอะไรขึ้น' : 'บ่นมาได้เลย'; }, hint: 'ไม่ต้องเรียบเรียง ไม่ต้องหาคำตอบ เล่าแค่ว่าเกิดอะไรขึ้นก็พอ', big: true, noQ: true },
+    { k: 'why', ty: 'chips', own: true, q: 'เป็นเรื่องอะไร', lab: 'เรื่อง', guess: true, opts: GD_WHY }
+  ] },
+  { id: 'now', ic: 'face', t: 'ตอนนี้รู้สึก', free: true, steps: [
+    { k: 's', ty: 'scale', q: function (a) { return nowK(a).q1; }, labs: function (a) { return nowK(a).labs; }, auto: true },
+    { k: 'kind', ty: 'chips', q: function (a) { return nowK(a).kq; }, opts: function (a) { return nowK(a).kinds; } },
+    { k: 'why', ty: 'chips', own: true, q: 'เพราะเรื่องอะไร', opts: function (a) { return nowK(a).why; } },
+    { k: 'need', ty: 'chips', q: 'ตอนนี้อยากทำอะไรให้ตัวเอง', lab: 'อยากทำ', opts: function (a) { return nowK(a).need; }, helpIf: 's', helpT: 'ตอนนี้หนักอยู่ ถ้าอยากมีคนรับฟัง โทรได้เลย' }
+  ] }
 ];
 const GD_CATS = [['heavy', 'ตอนใจหนัก'], ['daily', 'ทำได้ทุกวัน'], ['deep', 'คิดให้ลึก']];
 // ตอนนี้รู้สึกแบบไหน → แนะนำโหมดที่เข้ากัน (br:xxx = จังหวะหายใจ)
 const GD_NOW = [
-  ['แพนิค', ['sos', 'br:sos', 'safe']], ['เครียด', ['calm', 'br:calm', 'stress']], ['กังวล', ['worry', 'reframe', 'br:calm']],
-  ['หัวแน่น', ['dump', 'why5', 'br:even']], ['เศร้า', ['mood', 'letter', 'safe']], ['โกรธ', ['dump', 'br:calm', 'why5']],
-  ['เหนื่อย', ['checkup', 'br:bed', 'boost']], ['สบายใจ', ['grat', 'endday', 'nextyear']], ['อยากขอบคุณ', ['grat', 'letter']]
+  ['แพนิค', ['sos', 'br:sos', 'safe']], ['เครียด', ['vent:stress', 'now:stress', 'br:calm']], ['กังวล', ['vent:worry', 'now:worry', 'worry']],
+  ['หัวแน่น', ['dump', 'br:calm', 'safe']], ['เศร้า', ['vent:sad', 'now:sad', 'safe']], ['โกรธ', ['br:calm', 'vent:anger', 'now:anger']],
+  ['เหนื่อย', ['vent:tired', 'now:tired', 'br:bed']], ['สบายใจ', ['grat', 'endday', 'nextyear']], ['อยากขอบคุณ', ['grat', 'letter']]
 ];
 // ไอคอนเส้น วาดเอง 24x24
 const GD_IC = {
@@ -6221,6 +6277,7 @@ const GD_IC = {
 };
 function gdIcon(n) { return '<svg class="gx-ic" viewBox="0 0 24 24" aria-hidden="true">' + (GD_IC[n] || '') + '</svg>'; }
 
+let gdNowOpen = false, gdNowQ = 0, bankTag = 'deep';
 let gd = null, gdNow = -1, gdThemeI = null, extraView = 'new', gdTimer = null, gdAuto = null;
 function gdTpl(id) { return GUIDES.find(function (g) { return g.id === id; }); }
 function gdLocked(t) { return !t.free && !isPlus(); }
@@ -6266,12 +6323,12 @@ function discardGuidedDraft(id) {
 function renderExtraTab() {
   const ro = isReadOnly(), v = ro ? 'list' : extraView;
   document.getElementById('extra-switch').classList.toggle('hidden', ro);
-  document.getElementById('extra-hub').classList.toggle('hidden', v !== 'new');
+  document.getElementById('extra-hub').classList.toggle('hidden', v === 'list');
   document.getElementById('extra-list-pane').classList.toggle('hidden', v !== 'list');
-  document.getElementById('extra-m-new').classList.toggle('active', v === 'new');
+  document.getElementById('extra-m-new').classList.toggle('active', v !== 'list');
   document.getElementById('extra-m-list').classList.toggle('active', v === 'list');
   document.getElementById('extra-m-list').textContent = 'ที่เขียนไว้ (' + loadExtraNotes().length + ')';
-  if (v === 'new') renderHub(); else renderExtraNotes();
+  if (v !== 'list') renderHub(); else renderExtraNotes();
 }
 function setExtraView(v) { extraView = v === 'list' ? 'list' : 'new'; renderExtraTab(); window.scrollTo(0, 0); }
 function gdCard(ref) {
@@ -6279,12 +6336,21 @@ function gdCard(ref) {
     const p = brPat(ref.slice(3));
     return '<button type="button" class="gx-card" onclick="openBreathSheet(\'' + p.id + '\')">' + gdIcon('wind') + '<b>' + esc(p.t) + '</b><small>หายใจ ' + brNums(brCfg(p.id).s) + '</small>' + (brLocked(p) ? '<i class="gx-plus">Plus</i>' : '') + '</button>';
   }
+  if (ref.indexOf('now:') === 0) {
+    const f = ref.slice(4), K = NOW_KINDS[f];
+    return '<button type="button" class="gx-card" onclick="openNow(\'' + f + '\')">' + gdIcon('face') + '<b>' + K.kq + '</b><small>แค่แตะเลือก ไม่ต้องพิมพ์</small></button>';
+  }
+  if (ref.indexOf('vent:') === 0) {
+    const f = ref.slice(5);
+    return '<button type="button" class="gx-card" onclick="openVent(\'' + f + '\')">' + gdIcon('wave') + '<b>' + (f === 'anger' ? 'เขียนว่าเกิดอะไรขึ้น' : 'บ่นตรงนี้ได้เลย') + '</b><small>ไม่มีคำถาม เขียนเสร็จจะเก็บหรือทิ้งก็ได้</small></button>';
+  }
   const g = gdTpl(ref);
   return '<button type="button" class="gx-card" onclick="openGuided(\'' + g.id + '\')">' + gdIcon(g.ic) + '<b>' + esc(g.t) + '</b><small>' + esc(g.d) + '</small>' + (gdLocked(g) ? '<i class="gx-plus">Plus</i>' : '') + '</button>';
 }
 function renderHub() {
   const el = document.getElementById('extra-hub');
   if (!el) return;
+  if (extraView === 'bank') { el.innerHTML = bankHtml(); return; }
   const th = gdTheme();
   if (gdThemeI == null) gdThemeI = th.day;
   const drafts = gdDrafts().slice().reverse();
@@ -6292,15 +6358,16 @@ function renderHub() {
   if (drafts.length) {
     h += '<div class="card"><span class="lbl">เขียนค้างไว้</span>' + drafts.map(function (d) {
       const id = cleanId(d.id);
-      return '<div class="gx-draft"><span>' + esc(gdTpl(d.t).t) + '<small>' + fmtShort(localKey(new Date(d.savedAt || Date.now()))) + '</small></span>' +
+      return '<div class="gx-draft"><span>' + esc((d.t === 'now' || d.t === 'vent') && d.ans._t || gdTpl(d.t).t) + '<small>' + fmtShort(localKey(new Date(d.savedAt || Date.now()))) + '</small></span>' +
         '<button type="button" class="btn-small accent" onclick="resumeGuided(\'' + id + '\')">เขียนต่อ</button><button type="button" class="btn-small" onclick="discardGuidedDraft(\'' + id + '\')">ทิ้ง</button></div>';
     }).join('') + '</div>';
   }
   h += '<div class="gx-two"><button type="button" class="gx-card" onclick="addExtraNoteClicked()"><b>เขียนอะไรก็ได้</b><small>หน้าว่างแบบเดิม</small></button>' +
-    '<button type="button" class="gx-card" onclick="openRandomQ()"><b>สุ่มคำถามให้</b><small>ไม่รู้จะเริ่มตรงไหน</small></button></div>';
+    '<button type="button" class="gx-card" onclick="openRandomQ()"><b>สุ่มคำถามให้</b><small>ไม่รู้จะเริ่มตรงไหน</small></button></div>' +
+    '<button type="button" class="gx-card gx-bank" onclick="openBank()"><b>เลือกคำถามเอง</b><small>' + PROMPTS.length + ' ข้อ แยกตามหมวด มีหมวดคิดลึกด้วย</small></button>';
   h += '<div class="card"><span class="lbl">ตอนนี้รู้สึกแบบไหน</span><div class="gx-chips">' + GD_NOW.map(function (n, i) {
     return '<button type="button" class="chip' + (i === gdNow ? ' chip-active' : '') + '" aria-pressed="' + (i === gdNow) + '" onclick="pickNow(' + i + ')">' + esc(n[0]) + '</button>';
-  }).join('') + '</div>' + (gdNow >= 0 ? '<p class="settings-note" style="margin:8px 0 10px">ลองอันนี้</p><div class="gx-grid">' + gdNowRefs(gdNow).map(gdCard).join('') + '</div>' : '') + '</div>';
+  }).join('') + '</div>' + (gdNow >= 0 ? '<p class="settings-note" style="margin:8px 0 10px">ลองอันนี้</p><div class="gx-grid gx-nowg">' + gdNowRefs(gdNow).map(gdCard).join('') + '</div>' + nowQHtml() : '') + '</div>';
   h += '<div class="card"><span class="lbl">ประโยคชวนคิดวันนี้</span><p class="gx-line">' + esc(gdLine()) + '</p><button type="button" class="btn-small accent" onclick="openLine()">เขียนถึงประโยคนี้</button></div>';
   if (!isPlus()) h += '<div class="card wt"><p><b style="color:var(--text)">ธีมสัปดาห์: ' + esc(th.t[0]) + '</b> <i class="gx-plus">Plus</i><br>คำถามต่อเนื่อง 7 วันในเรื่องเดียว</p><button type="button" class="btn-small" onclick="openPlusSheet()">ดู</button></div>';
   else h += '<div class="card"><span class="lbl">ธีมสัปดาห์นี้ · ' + esc(th.t[0]) + '</span><p class="gx-line">' + esc(th.t[1][gdThemeI]) + '</p><div class="gx-theme">' +
@@ -6317,11 +6384,34 @@ const GD_NOW_FREE = ['br:calm', 'dump', 'safe', 'calm', 'boost'];
 function gdNowRefs(i) {
   const all = GD_NOW[i][1];
   if (['สบายใจ', 'อยากขอบคุณ'].indexOf(GD_NOW[i][0]) !== -1) return all;
-  const ok = all.filter(function (x) { return x.indexOf('br:') === 0 ? !brLocked(brPat(x.slice(3))) : !gdLocked(gdTpl(x)); });
+  const ok = all.filter(function (x) { return x.indexOf('br:') === 0 ? !brLocked(brPat(x.slice(3))) : /^(now|vent):/.test(x) || !gdLocked(gdTpl(x)); });
   GD_NOW_FREE.forEach(function (x) { if (ok.length < all.length && ok.indexOf(x) === -1) ok.push(x); });
   return ok;
 }
-function pickNow(i) { gdNow = gdNow === i ? -1 : i; renderHub(); }
+function pickNow(i) { gdNow = gdNow === i ? -1 : i; gdNowQ = 0; gdNowOpen = false; renderHub(); }
+function openVent(f) { if (NOW_KINDS[f]) openGuided('vent', { _f: f, _t: NOW_KINDS[f].n + ' · ระบาย' }); }
+function openNow(f) { if (NOW_KINDS[f]) openGuided('now', { _f: f, _t: NOW_KINDS[f].n }); }
+// คำถาม 3 ข้อจากคลัง ที่เข้ากับความรู้สึกที่แตะ · แพนิคไม่ถามอะไร ให้สงบก่อน
+function nowQHtml() {
+  const L = NOW_Q[GD_NOW[gdNow][0]];
+  if (!L) return '';
+  // ตอนใจหนัก คำถามลึกๆ อาจยิ่งทำให้คิดวน เลยไม่ขึ้นเอง ให้คนเลือกเปิด
+  if (!gdNowOpen && ['สบายใจ', 'อยากขอบคุณ'].indexOf(GD_NOW[gdNow][0]) === -1) return '<button type="button" class="btn-small gx-more" onclick="gdNowOpen=true;renderHub()">อยากคิดต่อ มีคำถามให้เลือก</button>';
+  return '<p class="settings-note" style="margin:16px 0 8px">หรือลองตอบสักข้อ</p><div class="gx-list gx-qs">' + L.slice(gdNowQ, gdNowQ + 3).map(function (n) { return qBtn(n - 1); }).join('') + '</div>' +
+    '<div class="gx-qf"><button type="button" class="gx-link" onclick="gdNowQ=gdNowQ?0:3;renderHub()">เปลี่ยนชุด</button><button type="button" class="gx-link" onclick="openBank()">ดูคำถามทั้งหมด</button></div>';
+}
+function qBtn(i) { return '<button type="button" onclick="openAsk(' + i + ')">' + esc(PROMPTS[i]) + '</button>'; }
+function openAsk(i) { if (PROMPTS[i]) openGuided('ask', { _q: PROMPTS[i], _t: PROMPT_TAGS[i] }); }
+// ── คลังคำถาม: 45 ข้อเดิมทั้งหมด แยกหมวด + "คิดลึก" ──
+function openBank(tag) { bankTag = tag || bankTag; extraView = 'bank'; switchTab('extra'); window.scrollTo(0, 0); }
+function setBank(i) { bankTag = i < 0 ? 'deep' : uniqueTags()[i]; renderHub(); }
+function bankHtml() {
+  const tags = uniqueTags(), deep = bankTag === 'deep', chip = function (l, i, on) { return '<button type="button" class="chip' + (on ? ' chip-active' : '') + '" aria-pressed="' + on + '" onclick="setBank(' + i + ')">' + l + '</button>'; };
+  const list = PROMPTS.map(function (q, i) { return i; }).filter(function (i) { return deep ? DEEP_Q.indexOf(i + 1) !== -1 : PROMPT_TAGS[i] === bankTag; });
+  return '<button type="button" class="gx-back" onclick="setExtraView(\'new\')">‹ กลับ</button><h2 class="gx-h">คลังคำถาม</h2><p class="gx-p">เลือกข้อที่อยากตอบ ตอบแล้วจะไปรวมอยู่ในหน้าย้อนหลัง ตามหมวดเดียวกัน</p>' +
+    '<div class="gx-chips" style="margin-bottom:18px">' + chip('คิดลึก', -1, deep) + tags.map(function (t, i) { return chip(esc(t), i, bankTag === t); }).join('') + '</div>' +
+    '<p class="settings-note" style="margin:0 0 10px">' + (deep ? 'ข้อที่ต้องใช้เวลาหน่อย เลือกวันที่ใจพร้อม · ' : '') + list.length + ' ข้อ</p><div class="gx-list gx-qs">' + list.map(qBtn).join('') + '</div>';
+}
 function stepTheme(d) { gdThemeI = (gdThemeI + d + 7) % 7; renderHub(); }
 function openTheme() { const th = gdTheme().t; openGuided('theme', { _q: th[1][gdThemeI], _t: 'ธีม: ' + th[0] }); }
 function openLine() { openGuided('line', { _line: gdLine() }); }
@@ -6345,12 +6435,13 @@ function resumeGuided(id) {
   showSheet('guided-sheet'); gdRender();
 }
 function closeGuided() {
-  clearTimeout(gdAuto); stopBreath(); gdKeep(); gd = null;
+  clearTimeout(gdAuto); stopBreath(); if (gd && gd.view === 'step') gdOwnTake(); gdKeep(); gd = null;
   hideSheet('guided-sheet');
   if (!document.getElementById('tab-extra').classList.contains('hidden')) renderExtraTab();
 }
 function gdGo(d) {
   if (!gd) return;
+  if (gd.view === 'step') gdOwnTake();
   clearTimeout(gdAuto); stopBreath();
   const n = gdTpl(gd.t).steps.length;
   if (gd.view === 'help') gd.view = 'step';
@@ -6376,15 +6467,46 @@ function gdFilled(st) {
 }
 function gdLabel() {   // ปุ่มบอกตรงๆ ว่าข้ามได้ ถ้ายังไม่ได้ตอบ
   const b = document.getElementById('gd-next');
-  if (b && gd) b.textContent = gdFilled(gdTpl(gd.t).steps[gd.i]) ? 'ต่อไป' : 'ข้าม';
+  const ow = document.getElementById('gd-own-i');
+  if (b && gd) b.textContent = (ow && ow.value.trim()) || gdFilled(gdTpl(gd.t).steps[gd.i]) ? 'ต่อไป' : 'ข้าม';
 }
 function gdTouch() { gdLabel(); clearTimeout(gdTimer); gdTimer = setTimeout(gdKeep, 400); }
 function gdText(k, v) { gd.ans[k] = v; gdTouch(); }
 function gdListSet(k, i, v) { if (!Array.isArray(gd.ans[k])) gd.ans[k] = []; gd.ans[k][i] = v; gdTouch(); }
 function gdAreaText(k, v) { gd.ans[k] = Object.assign({}, gd.ans[k], { t: v }); gdTouch(); }
-function gdOpts(st) { return st.ty === 'feel' ? GD_FEEL_ALL : st.opts; }
+function gdOpts(st) {
+  const base = st.ty === 'feel' ? GD_FEEL_ALL : typeof st.opts === 'function' ? st.opts(gd.ans) : st.opts;
+  if (!st.own) return base;
+  // เรื่องที่พิมพ์เอง: ครั้งนี้ + 3 เรื่องล่าสุดที่เคยพิมพ์ไว้ · "ไม่รู้เหมือนกัน" อยู่รองสุดท้ายเสมอ
+  const last = 'ไม่รู้เหมือนกัน', out = base.filter(function (x) { return x !== last; });
+  ownWhyRecent().concat(gd.own || [], Array.isArray(gd.ans[st.k]) ? gd.ans[st.k] : []).forEach(function (x) { if (x !== last && out.indexOf(x) === -1) out.push(x); });
+  return out.concat(last);
+}
+const WHY_STD = new Set(GD_WHY.concat.apply(GD_WHY, Object.keys(NOW_KINDS).map(function (k) { return NOW_KINDS[k].why; })));
+function ownWhyRecent() {
+  const out = [];
+  loadExtraNotes().slice().reverse().forEach(function (n) {
+    if (!n || n.private || !n.guide || !Array.isArray(n.guide.why)) return;
+    n.guide.why.forEach(function (w) { if (out.length < 3 && typeof w === 'string' && w.trim() && !WHY_STD.has(w) && out.indexOf(w) === -1) out.push(w.slice(0, 40)); });
+  });
+  return out;
+}
+function gdOwnOpen() { document.getElementById('gd-own-b').classList.add('hidden'); document.getElementById('gd-own').classList.remove('hidden'); document.getElementById('gd-own-i').focus(); }
+// เพิ่มเรื่องที่พิมพ์เอง · กด "ต่อไป" ทั้งที่ยังไม่กดเพิ่ม ก็นับให้
+function gdOwnTake() {
+  const el = document.getElementById('gd-own-i'), t = el ? el.value.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  if (!t) return false;
+  const st = gdTpl(gd.t).steps[gd.i], a = Array.isArray(gd.ans[st.k]) ? gd.ans[st.k] : [];
+  gd.own = gd.own || [];
+  if (gd.own.indexOf(t) === -1) gd.own.push(t);
+  if (a.indexOf(t) === -1) a.push(t);
+  gd.ans[st.k] = a; el.value = '';
+  return true;
+}
+function gdOwnAdd() { if (gdOwnTake()) { gdKeep(); gdRender(); } }
+function gdLabs(st) { return typeof st.labs === 'function' ? st.labs(gd.ans) : st.labs; }
 function gdChip(btn, i) {
-  const st = gdTpl(gd.t).steps[gd.i], o = gdOpts(st)[i], a = Array.isArray(gd.ans[st.k]) ? gd.ans[st.k] : [];
+  const st = gdTpl(gd.t).steps[gd.i], o = (gd.opts || gdOpts(st))[i], a = Array.isArray(gd.ans[st.k]) ? gd.ans[st.k] : [];
   const at = a.indexOf(o);
   if (at === -1) a.push(o); else a.splice(at, 1);
   gd.ans[st.k] = a;
@@ -6461,7 +6583,7 @@ function gdRender() {
   else if (gd.view === 'done') {
     h = '<div class="gx-center">' + head('เก็บไว้ให้แล้ว') + '<p class="gx-p">อยู่ในหน้าเสริม ตรง "ที่เขียนไว้" กลับมาอ่านหรือแก้ได้ทุกเมื่อ</p></div>' +
       '<button type="button" class="btn-primary" onclick="closeGuided()">เสร็จ</button>' +
-      '<button type="button" class="btn-secondary" onclick="gdShowSaved()">ดูที่เขียนไว้</button>' + (gd.t === 'sos' ? helpCardHtml() : '');
+      '<button type="button" class="btn-secondary" onclick="gdShowSaved()">ดูที่เขียนไว้</button>' + (gd.t === 'sos' || gd.ans._f === 'sad' || FS_CARE.test(String(gd.ans.a || '')) ? helpCardHtml() : '');
   } else if (gd.i === -1) {
     h = '<div class="gx-intro">' + gdIcon(t.ic) + head(t.t) + t.intro.map(function (p) { return '<p class="gx-p">' + esc(p) + '</p>'; }).join('') + '<p class="settings-note">ประมาณ ' + t.min + ' นาที</p></div>' + next('เริ่ม');
   } else {
@@ -6482,16 +6604,19 @@ function gdRender() {
       h = head(st.q, 'แอปจะบอกให้หาของรอบตัวทีละอย่าง เจอแล้วค่อยแตะ "เจอแล้ว" ไม่ต้องพิมพ์') + '<div id="gd-ground" class="gx-center"></div><button type="button" class="btn-secondary" onclick="gdGo(1)">ข้าม</button>';
       after = gdDrawGround;
     } else if (st.ty === 'scale') {
-      h = head(st.q) + gdScaleHtml(st.labs, v) + '<div style="height:26px"></div>' + next('ข้าม');
+      h = head(gdStepQ(st)) + gdScaleHtml(gdLabs(st), v) + '<div style="height:26px"></div>' + next('ข้าม');
     } else if (st.ty === 'area') {
       h = head(st.q, st.hint) + gdScaleHtml(GD_GOOD, v && v.s) + '<textarea class="gx-ta" id="gd-ta" style="margin-top:20px" placeholder="เขียนเพิ่ม (ไม่บังคับ)" oninput="autoGrow(this);gdAreaText(\'' + st.k + '\',this.value)">' + esc(v && v.t) + '</textarea>' + next('ข้าม');
     } else if (st.ty === 'chips' || st.ty === 'feel') {
-      const on = Array.isArray(v) ? v : [];
+      let gs = false;
+      if (st.guess && v == null) { const w = guessWhy(a.a); if (w.length) { a[st.k] = w; gs = true; } }
+      const on = Array.isArray(a[st.k]) ? a[st.k] : [];
       const chip = function (o, i) { return '<button type="button" class="chip gx-chip' + (on.indexOf(o) !== -1 ? ' chip-active' : '') + '" aria-pressed="' + (on.indexOf(o) !== -1) + '" onclick="gdChip(this,' + i + ')">' + esc(o) + '</button>'; };
-      h = head(st.q, st.hint || 'เลือกได้หลายข้อ');
-      if (st.helpIf && a[st.helpIf] >= 4) h += '<div class="card help-card"><p>ยังแรงอยู่ ไม่เป็นไร ถ้าอยากมีคนอยู่ด้วยตอนนี้ โทรได้เลย</p>' + gdCallHtml() + '</div>';
-      if (st.ty === 'feel') { let n = 0; h += GD_FEELS.map(function (g) { return '<p class="gx-fg">' + g[0] + '</p><div class="gx-chips">' + g[1].map(function (o) { return chip(o, n++); }).join('') + '</div>'; }).join(''); }
-      else h += '<div class="gx-chips">' + st.opts.map(chip).join('') + '</div>';
+      h = head(gdStepQ(st), gs ? 'แอปเดาจากคำที่เขียน ไม่ตรงก็แตะเปลี่ยนได้' : st.hint || 'เลือกได้หลายข้อ');
+      if (st.helpIf && a[st.helpIf] >= 4) h += '<div class="card help-card"><p>' + (st.helpT || 'ยังแรงอยู่ ไม่เป็นไร ถ้าอยากมีคนอยู่ด้วยตอนนี้ โทรได้เลย') + '</p>' + gdCallHtml() + '</div>';
+      if (st.ty === 'feel') { gd.opts = null; let n = 0; h += GD_FEELS.map(function (g) { return '<p class="gx-fg">' + g[0] + '</p><div class="gx-chips">' + g[1].map(function (o) { return chip(o, n++); }).join('') + '</div>'; }).join(''); }
+      else h += '<div class="gx-chips">' + (gd.opts = gdOpts(st)).map(chip).join('') + (st.own ? '<button type="button" class="chip gx-chip gx-own" id="gd-own-b" onclick="gdOwnOpen()">+ พิมพ์เอง</button>' : '') + '</div>' +
+        (st.own ? '<div id="gd-own" class="gx-ownr hidden"><input type="text" class="search-box" id="gd-own-i" maxlength="40" enterkeyhint="done" aria-label="พิมพ์เรื่องเอง" placeholder="เช่น ย้ายหอ" oninput="gdLabel()" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();gdOwnAdd()}"><button type="button" class="btn-small accent" onclick="gdOwnAdd()">เพิ่ม</button></div>' : '');
       h += '<div style="height:14px"></div>' + next('ข้าม');
     } else if (st.ty === 'list') {
       h = head(st.q, st.hint);
@@ -6531,13 +6656,13 @@ function gdCompose() {
     if (!st.k || !gdFilled(st)) return;
     const v = a[st.k], q = st.lab || (st.ty === 'q1' ? a._q : gdStepQ(st));
     if (st.ty === 'sospick') short.push('ตอนนั้น: ' + (SOS_KINDS[v] || {}).t);
-    else if (st.ty === 'scale') short.push(q + ': ' + v + '/5 (' + st.labs[v - 1] + ')');
+    else if (st.ty === 'scale') short.push(q + ': ' + v + '/5 (' + gdLabs(st)[v - 1] + ')');
     else if (st.ty === 'chips' || st.ty === 'feel') short.push(q + ': ' + v.join(', '));
     else if (st.ty === 'area') short.push(q + (v.s ? ': ' + v.s + '/5 (' + GD_GOOD[v.s - 1] + ')' : ':') + (v.t && v.t.trim() ? '\n' + v.t.trim() : ''));
     else {
       flush();
       const txt = Array.isArray(v) ? v.filter(function (x) { return String(x || '').trim(); }).map(function (x) { return '• ' + x.trim(); }).join('\n') : v.trim();
-      out.push((q ? q + '\n' : '') + txt);
+      out.push((q && !st.noQ ? q + '\n' : '') + txt);
     }
   });
   flush();
@@ -6551,7 +6676,8 @@ function gdScores() {
 function gdEndHtml() {
   const text = gdCompose(), ro = isReadOnly();
   if (!text.trim() || ro) return '<div class="gx-center"><h2 class="gx-h" tabindex="-1">' + (ro ? 'จบแล้ว' : 'ไม่ได้เขียนอะไรไว้') + '</h2><p class="gx-p">' + (ro ? 'เครื่องนี้ตั้งเป็นอ่านอย่างเดียว เลยไม่ได้บันทึก' : 'ไม่เป็นไรเลย แค่แวะมาก็ได้') + '</p></div><button type="button" class="btn-primary" onclick="closeGuided()">เสร็จ</button>';
-  let h = '<h2 class="gx-h" tabindex="-1">จะเก็บไว้ไหม</h2>';
+  let h = FS_CARE.test(text) ? '<div class="card help-card"><p>ที่เขียนมาฟังดูหนักมาก ตอนนี้ไม่ต้องอยู่กับมันคนเดียวนะ โทรคุยกับใครสักคนได้เลย</p>' + gdCallHtml() + '</div>' : '';
+  h += '<h2 class="gx-h" tabindex="-1">จะเก็บไว้ไหม</h2>' + (gd.t === 'vent' ? '<p class="gx-p">เก็บไว้จะเห็นในหน้าสรุปว่าช่วงนี้หนักใจเรื่องอะไรบ่อย หรือทิ้งไปเลยก็ได้</p>' : '');
   if (gd.t === 'checkup') {
     const now = gdScores(), last = loadExtraNotes().filter(function (n) { return n.guide && n.guide.t === 'checkup' && n.guide.scores; }).pop();
     h += '<div class="card">' + gdTpl('checkup').steps.map(function (st) {
@@ -6567,7 +6693,11 @@ function gdEndHtml() {
 function saveGuided() {
   if (!gd || isReadOnly()) return;
   const list = loadExtraNotes();
-  list.push({ id: newId('n'), label: gd.ans._t || gdTpl(gd.t).t, text: gdCompose(), private: !!gd.priv, addedAt: new Date().toISOString(), guide: { t: gd.t, scores: gdScores() } });
+  const rec = { id: newId('n'), label: gd.ans._t || gdTpl(gd.t).t, text: gdCompose(), private: !!gd.priv, addedAt: new Date().toISOString(), guide: { t: gd.t, scores: gdScores() } };
+  if (['now', 'vent', 'sos'].indexOf(gd.t) !== -1 && Array.isArray(gd.ans.why) && gd.ans.why.length) rec.guide.why = gd.ans.why.slice();
+  const tag = gd.t === 'now' || gd.t === 'vent' ? 'อารมณ์ความรู้สึก' : qTag(gd.ans._q);   // ให้ไปรวมในหน้าย้อนหลัง > ดูตามหมวด
+  if (tag) rec.themeTag = tag;
+  list.push(rec);
   if (!saveExtraNotesArr(list)) return;   // เซฟไม่ผ่าน = ร่างยังอยู่ ไม่ล้าง
   gdDropDraft(gd.id);
   gd.view = 'done'; gdRender();
@@ -6651,6 +6781,19 @@ function compareMood(days, test, labelYes, labelNo) {
   const a = avgVals(yes).avg, b = avgVals(no).avg;
   return labelYes + ' อารมณ์เฉลี่ย <b>' + fmt1(a) + '</b> (' + yes.length + ' วัน) · ' + labelNo + ' <b>' + fmt1(b) + '</b> (' + no.length + ' วัน)';
 }
+// นับจากที่ระบายหรือแตะไว้ในหน้าเสริม · ไม่นับอันที่ล็อก
+const WHY_SKIP = ['ไม่รู้เหมือนกัน', 'อยู่ดีๆ ก็เศร้า'];
+function heavyWhy(start, end) {
+  const c = {}; let n = 0;
+  loadExtraNotes().forEach(function (x) {
+    if (!x || x.private || !x.guide || !Array.isArray(x.guide.why) || !x.addedAt) return;
+    const d = localKey(new Date(x.addedAt));
+    if (d < start || d > end) return;
+    n++;
+    x.guide.why.forEach(function (w) { if (typeof w === 'string' && WHY_SKIP.indexOf(w) === -1) c[w] = (c[w] || 0) + 1; });
+  });
+  return { n: n, top: Object.keys(c).map(function (w) { return { w: w, n: c[w] }; }).sort(function (a, b) { return b.n - a.n || (a.w < b.w ? -1 : 1); }).slice(0, 4) };
+}
 function localSummary(start, end) {
   const days = daysInRange(start, end);
   const withEntry = days.filter(function (d) { return d.entry; });
@@ -6679,6 +6822,7 @@ function localSummary(start, end) {
       'วันที่ได้เจอคน', 'วันที่ไม่ได้เจอ')
   ].forEach(function (x) { if (x) res.links.push(x); });
   const hrs = days.map(function (d) { return sleepHours(d.m); }).filter(function (x) { return x != null; });
+  res.why = heavyWhy(start, end);
   if (hrs.length >= 3) res.sleepAvg = { avg: avgVals(hrs).avg, n: hrs.length, short: hrs.filter(function (h) { return h < 6; }).length };
   return res;
 }
@@ -6718,6 +6862,7 @@ function renderLocalSummary() {
       '<b>' + fmtShort(d.date) + '</b> · อารมณ์ ' + d.entry.mood + '/5' + (w ? ' — <span class="ls-q">"' + esc(snippet(w, 70)) + '"</span>' : '') +
       ' <span class="ls-go">อ่านทั้งวัน ›</span></li>';
   };
+  if (r.why.n >= 2 && r.why.top.length) h += '<p class="ls-h">เรื่องที่หนักใจบ่อย</p><ul class="ls-list">' + r.why.top.map(function (x) { return '<li>' + esc(x.w) + ' <b>' + x.n + '</b> ครั้ง</li>'; }).join('') + '</ul><p class="settings-note" style="margin:4px 0 0">จาก ' + r.why.n + ' ครั้งที่ระบายหรือแตะเลือกไว้ในหน้าเสริม</p>';
   if (r.best.length) h += '<p class="ls-h">วันที่อารมณ์ดีที่สุด</p><ul class="ls-list">' + r.best.map(dayLine).join('') + '</ul>';
   if (r.worst.length) h += '<p class="ls-h">วันที่หนักที่สุด</p><ul class="ls-list">' + r.worst.map(dayLine).join('') + '</ul>';
   if (r.best.length || r.worst.length) h += '<p class="settings-note" style="margin:4px 0 0">แตะวันไหนก็ได้ เพื่อเปิดอ่านบันทึกของวันนั้นทั้งวัน</p>';
@@ -8186,6 +8331,7 @@ function openHelpNow() { openGuided('sos'); gd.view = 'help'; gdRender(); }
 // [รหัส, รูป, ชื่อ, คำอธิบาย, คำที่ใช้ค้น, เปิดได้ในโหมดอ่านอย่างเดียว, เลือกเป็นรายการโปรดได้, สิ่งที่ทำ]
 const ACTS = [
   ['a:note', 'page', 'เขียนอะไรก็ได้', 'หน้าว่าง ไม่มีคำถาม', 'โน้ต note ระบาย หน้าว่าง', 0, 1, function () { extraView = 'new'; switchTab('extra'); addExtraNoteClicked(); }],
+  ['a:bank', 'dice', 'คลังคำถาม', 'แยกตามหมวด มีหมวดคิดลึก', 'deep คิดลึก หมวด คำถามทั้งหมด', 0, 1, function () { openBank(); }],
   ['a:random', 'dice', 'สุ่มคำถามให้', 'ไม่รู้จะเริ่มตรงไหน', 'random เขียนไม่ออก คิดไม่ออก', 0, 1, function () { openRandomQ(); }],
   ['a:look', 'spark', 'เปลี่ยนหน้าตาแอป', 'เลือกสีและธีม', 'ธีม สี theme โหมดสว่าง ขาว ชมพู มืด', 1, 1, function () { openThemeSheet(); }],
   ['a:theme', 'spark', 'คำถามตามธีมสัปดาห์', 'วันละหนึ่งข้อ', 'ธีม เขียนไม่ออก', 0, 1, function () { if (gdThemeI == null) gdThemeI = gdTheme().day; openTheme(); }],
@@ -8218,20 +8364,21 @@ let navTab = 'checkin', navCache = null;
 function navItems() {
   const ro = isReadOnly(), now = {}, out = [];
   GD_NOW.forEach(function (n) { n[1].forEach(function (x) { const k = x.indexOf('br:') === 0 ? 'b:' + x.slice(3) : 'g:' + x; now[k] = (now[k] || '') + ' ' + n[0]; }); });
-  NAV.forEach(function (n) { if (!(ro && n[0] === 'write')) out.push({ k: 'p:' + n[0], g: 'menu', ic: n[1], t: n[2], d: '', kw: n[3], go: function () { switchTab(n[0]); } }); });
+  NAV.forEach(function (n) { if (!(ro && n[0] === 'write')) out.push({ k: 'p:' + n[0], g: 'menu', ic: n[1], t: n[2], d: '', kw: n[3], go: function () { if (n[0] === 'extra' && extraView === 'bank') extraView = 'new'; switchTab(n[0]); } }); });
   GD_CATS.forEach(function (c) {
     GUIDES.forEach(function (g) {
       const k = 'g:' + g.id;
       if (g.cat === c[0] && !(ro && g.id !== 'sos')) out.push({ k: k, g: 'do', cat: c[1], ic: g.ic, t: g.id === 'sos' ? 'ตอนนี้ไม่ไหว (SOS)' : g.t, d: g.d, kw: (FS_KW[k] || '') + (now[k] || ''), lock: gdLocked(g), fav: g.id !== 'sos', go: function () { openGuided(g.id); } });
     });
   });
+  if (!ro) Object.keys(NOW_KINDS).forEach(function (f) { const K = NOW_KINDS[f]; out.push({ k: 'n:' + f, g: 'do', cat: 'ตอนนี้รู้สึก', ic: 'face', t: 'ตอนนี้' + K.n, d: 'แค่ไหน แบบไหน เพราะอะไร', kw: K.n + ' ' + K.kinds.join(' '), fav: true, go: function () { openNow(f); } }); });
   BR_PATS.forEach(function (p) {
     const k = 'b:' + p.id;
     out.push({ k: k, g: 'do', cat: 'หายใจ', ic: 'wind', t: p.t, st: 'หายใจ · ' + p.t, d: 'หายใจ ' + brNums(brCfg(p.id).s) + ' · ' + p.when, kw: 'หายใจ ลมหายใจ breath ' + (FS_KW[k] || '') + (now[k] || ''), lock: brLocked(p), fav: true, go: function () { openBreathSheet(p.id); } });
   });
   ACTS.forEach(function (a) {
     if ((ro && !a[5]) || (a[0] === 'a:ai' && !IS_BETA)) return;
-    out.push({ k: a[0], g: ['a:note', 'a:random', 'a:theme', 'a:line'].indexOf(a[0]) !== -1 ? 'do' : 'menu', cat: 'เริ่มเขียนเลย', ic: a[1], t: a[2], d: a[3], kw: a[4], lock: (a[0] === 'a:recap' || a[0] === 'a:theme') && !isPlus(), fav: !!a[6], go: a[7] });
+    out.push({ k: a[0], g: ['a:note', 'a:random', 'a:bank', 'a:theme', 'a:line'].indexOf(a[0]) !== -1 ? 'do' : 'menu', cat: 'เริ่มเขียนเลย', ic: a[1], t: a[2], d: a[3], kw: a[4], lock: (a[0] === 'a:recap' || a[0] === 'a:theme') && !isPlus(), fav: !!a[6], go: a[7] });
   });
   return out;
 }
